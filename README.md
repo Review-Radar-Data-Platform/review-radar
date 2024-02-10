@@ -51,7 +51,7 @@ streamlit run streamlit_app.py
 
 ## Files Descriptions
 
--**streamlit_app.py**
+- **streamlit_app.py**
 The main dashboard in Streamlit
 
 - **data.py**
