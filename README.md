@@ -1,7 +1,24 @@
-# Recipe Task 
+# **RECIPE Analysis**
+
+**Participation in AI Hackathon Greece**
+
+- **ACEin AUEB, Troias 2, Athens, Ground floor**
+- **16-18 February, 2024**
+- **[Hackathon Website](https://www.hackathongreece.ai/)**    
+
+## **Resources**
+
+- **[YouTube Tutorial](https://www.youtube.com/watch?v=szczpgOEdXs)**
+- **[GitHub Repository](https://github.com/nicknochnack/BERTSentiment)**
+- **[Streamlit](https://streamlit.io/) to build a data science web app**
+- **[Pandasai](https://pandas-ai.com/) to generate Pandas code from a query through** 
+- **[OpenAI GPT-3.5](https://platform.openai.com/docs/api-reference)**
+
+
+## Project Tasks 
 
 - ~~Gitlab Repo (add team member) -> @Paraskevas~~
-- Search by kyeword -> @MTsotros 
+- Search by keyword -> @MTsotros 
 - Streamlit UI for Recipe Task -> @MTsotros 
 - Wordcloud for Recipe Task -> @dimyjimy 
 - Metrics for StreamlitUI -> @dimyjimy 
@@ -9,3 +26,40 @@
 - Reinforcement Learning στα Recipes -> @MTsotros and @dimyjimy 
 - OCR Menu -> @MTsotros and @alex.veremis 
 - Demo -> @all 
+
+## Run the project
+
+Install Python dependencies in the activate Python environment:
+
+```sh
+pip install -r requirements.txt
+```
+
+Create a [new API key](https://platform.openai.com/account/api-keys) and set it to the `OPENAI_API_KEY` environment variable beforehand.
+
+On Windows:
+
+```bash
+set OPENAI_API_KEY="sk-..."
+```
+
+Run the Streamlit project:
+
+```sh
+streamlit run streamlit_app.py
+```
+
+## Files Descriptions
+
+-**streamlit_app.py**
+The main dashboard in Streamlit
+
+- **data.py**
+Called from streamlit_app.py. Functions to load .pkl or .csv datasets
+
+- **convert_to_pickle.py**
+Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
+
+- **Recipes.ipynb**
+Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
+
