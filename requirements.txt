@@ -1,0 +1,8 @@
+openai
+pandasai==1.4.10
+streamlit
+transformers 
+requests 
+beautifulsoup4 
+pandas 
+numpy
