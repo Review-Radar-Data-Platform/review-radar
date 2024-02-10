@@ -8,8 +8,8 @@
 
 ## **Resources**
 
-- **[YouTube Tutorial](https://www.youtube.com/watch?v=szczpgOEdXs)**
-- **[GitHub Repository](https://github.com/nicknochnack/BERTSentiment)**
+- **[YouTube Tutorial](https://www.youtube.com/watch?v=szczpgOEdXs) Sentiment Analysis with BERT Neural Network**
+- **[GitHub Repository](https://github.com/nicknochnack/BERTSentiment) Sentiment Analysis with BERT Neural Network**
 - **[Streamlit](https://streamlit.io/) to build a data science web app**
 - **[Pandasai](https://pandas-ai.com/) to generate Pandas code from a query through** 
 - **[OpenAI GPT-3.5](https://platform.openai.com/docs/api-reference)**
