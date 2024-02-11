@@ -47,7 +47,7 @@ def main():
     #df = load_csv_data("./data3") #slower
 
     with st.expander("🔎 Dataframe Preview"):
-        st.write(df.tail(3))
+        st.write(df.tail(10))
 
     query = st.text_area("🗣️ Chat with Dataframe")
     container = st.container()
