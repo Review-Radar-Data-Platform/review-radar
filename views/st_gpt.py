@@ -40,29 +40,32 @@ class StreamlitResponse(ResponseParser):
         st.write(result["value"])
         return
 
+def main():
+    st.write("# 🥣 Search RECIPES Dataset 🥣")
 
-st.write("# 🥣 RECIPES Dataset 🥣")
+    df = load_pkl_data("./data")
+    #df = load_csv_data("./data3") #slower
 
-df = load_pkl_data("./data")
-#df = load_csv_data("./data3") #slower
+    with st.expander("🔎 Dataframe Preview"):
+        st.write(df.tail(3))
 
-with st.expander("🔎 Dataframe Preview"):
-    st.write(df.tail(3))
+    query = st.text_area("🗣️ Chat with Dataframe")
+    container = st.container()
 
-query = st.text_area("🗣️ Chat with Dataframe")
-container = st.container()
+    # Set the OPENAI_API_KEY environment variable
+    os.environ["OPENAI_API_KEY"] = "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"
 
-# Set the OPENAI_API_KEY environment variable
-os.environ["OPENAI_API_KEY"] = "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"
+    if query:
+        llm = OpenAI(api_token=os.environ["OPENAI_API_KEY"])
+        query_engine = SmartDataframe(
+            df,
+            config={
+                "llm": llm,
+                "response_parser": StreamlitResponse
+            },
+        )
 
-if query:
-    llm = OpenAI(api_token=os.environ["OPENAI_API_KEY"])
-    query_engine = SmartDataframe(
-        df,
-        config={
-            "llm": llm,
-            "response_parser": StreamlitResponse
-        },
-    )
+        answer = query_engine.chat(query)
 
-    answer = query_engine.chat(query)
+if __name__ == "__main__":
+    main()

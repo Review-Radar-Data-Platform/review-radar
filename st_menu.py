@@ -1,0 +1,35 @@
+import streamlit as st 
+from streamlit_option_menu import option_menu
+from views import st_gpt, st_search
+
+with st.sidebar:
+
+    #st.header("MULTPAGE WITH OPTION MENU")
+
+    selected = option_menu(
+        menu_title="RECIPES Analysis", 
+        options=["Search", "Word Cloud",  "Ask GPT", 'Learning', 'DEMO'],                 
+        icons=['house', 'cloud-upload', "list-task", 'gear', 'gear'], 
+        menu_icon="cast", 
+        default_index=0,  # optional
+        styles={
+            "container": {"padding": "0!important", "background-color": "#fafafa"},
+            "icon": {"color": "orange", "font-size": "25px"}, 
+            "menu-title": {"font-size": "25px", "font-family": "Helvetica" },
+        }
+    )
+
+if selected=="Search":
+    st_search.main()
+
+if selected=="Ask GPT":
+    st_gpt.main()
+
+if selected=="Learning":
+    st_search.main()
+
+if selected=="Word Cloud":
+    st_search.main()
+
+if selected=="DEMO":
+    st_search.main()    
