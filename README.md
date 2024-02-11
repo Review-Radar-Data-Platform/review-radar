@@ -18,6 +18,7 @@
 - **[Bootstrap Icons](https://icons.getbootstrap.com/)**
 - **[streamlit-option-menu](https://github.com/victoryhb/streamlit-option-menu)**
 - **[Streamlit Star Rating Component](https://github.com/flucas96/streamlit_star_rating)**
+- **[Extract Text From Images](https://www.youtube.com/watch?v=PY_N1XdFp4w)**
 
 ## Project Tasks 
 
