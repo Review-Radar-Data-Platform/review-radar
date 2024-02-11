@@ -17,6 +17,7 @@
 - **[streamlit-tags](https://socialify.git.ci/gagan3012/streamlit-tags/image?descriptionEditable=Tags%20in%20Streamlit&language=1&logo=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1366779897423810562%2Fkn7ucNPv.png&owner=1&stargazers=1&theme=Light)**
 - **[Bootstrap Icons](https://icons.getbootstrap.com/)**
 - **[streamlit-option-menu](https://github.com/victoryhb/streamlit-option-menu)**
+- **[Streamlit Star Rating Component] (https://github.com/flucas96/streamlit_star_rating)**
 
 ## Project Tasks 
 
