@@ -54,7 +54,7 @@ set OPENAI_API_KEY="sk-..."
 Run the Streamlit project:
 
 ```sh
-streamlit run streamlit_app.py
+streamlit run st_menu_.py
 ```
 
 ## Files Descriptions
