@@ -13,12 +13,13 @@
 - **[Streamlit](https://streamlit.io/) to build a data science web app**
 - **[Pandasai](https://pandas-ai.com/) to generate Pandas code from a query through** 
 - **[OpenAI GPT-3.5](https://platform.openai.com/docs/api-reference)**
+- **[streamlit-tags](https://socialify.git.ci/gagan3012/streamlit-tags/image?descriptionEditable=Tags%20in%20Streamlit&language=1&logo=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1366779897423810562%2Fkn7ucNPv.png&owner=1&stargazers=1&theme=Light)**
 
 
 ## Project Tasks 
 
 - [x] Gitlab Repo (add team member) -> @Paraskevas
-- [ ] Search by keyword -> @MTsotros 
+- [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [ ] Streamlit UI Dashboard -> @MTsotros 
 - [ ] Wordcloud for Recipe Task -> @dimyjimy 
@@ -53,11 +54,17 @@ streamlit run streamlit_app.py
 
 ## Files Descriptions
 
-- **streamlit_app.py**
+- **st_app.py**
 The main dashboard in Streamlit
 
 - **data.py**
 Called from streamlit_app.py. Functions to load .pkl or .csv datasets
+
+- **st_openvc.py**
+OpenCV video in Streamlit connected to smartphone camera
+
+- **st_search.py**
+Search with keywords component - based on streamlit-tags
 
 - **convert_to_pickle.py**
 Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
@@ -65,5 +72,3 @@ Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
 - **Recipes.ipynb**
 Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
 
-- **streamlit_openvc.py**
-OpenCV video in Streamlit connected to smartphone camera

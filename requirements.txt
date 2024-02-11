@@ -1,6 +1,7 @@
 openai
 pandasai==1.4.10
 streamlit
+streamlit_tags
 transformers 
 requests 
 beautifulsoup4 
