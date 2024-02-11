@@ -24,7 +24,8 @@
 - [ ] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
 - [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @all 
-- [ ] Reinforcement Learning στα Recipes -> @MTsotros and @dimyjimy 
+- [ ] Reinforcement Learning UI -> @MTsotros 
+- [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
 - [ ] OCR Menu -> @MTsotros and @alex.veremis 
 - [ ] Demo -> @all 
 
@@ -64,3 +65,5 @@ Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
 - **Recipes.ipynb**
 Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
 
+- **streamlit_openvc.py**
+OpenCV video in Streamlit connected to smartphone camera
