@@ -19,7 +19,7 @@
 
 ## Project Tasks 
 
-- [x] Gitlab Repo (add team member) -> @Paraskevas
+- [x] Gitlab Repo (add team member) -> @paraskevasleivadaros
 - [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
@@ -31,7 +31,7 @@
 - [ ] Demo -> @all 
 
 ## Project Tasks (In Progress)
-- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @all 
+- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
 
 ## Run the project
 
