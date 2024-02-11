@@ -74,6 +74,12 @@ Search with keywords component - based on streamlit-tags
 - **views/st_gpt.py**
 Ask OpenAI API for insights on Dataset
 
+- **views/st_wordcloud.py**
+Shows an pregenerated image of a wordcloud
+
+- **views/st_feedback.py**
+Shows rating of 1 to 5 stars for reinforcement learning
+
 - **convert_to_pickle.py**
 Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
 
