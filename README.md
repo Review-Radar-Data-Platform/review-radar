@@ -23,7 +23,7 @@
 - [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
-- [ ] Wordcloud for Recipe Task -> @dimyjimy 
+- [x] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
 - [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @all 
 - [ ] Reinforcement Learning UI -> @MTsotros 
