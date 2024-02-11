@@ -17,9 +17,9 @@
 
 ## Project Tasks 
 
-- [ ] Gitlab Repo (add team member) -> @Paraskevas
+- [x] Gitlab Repo (add team member) -> @Paraskevas
 - [ ] Search by keyword -> @MTsotros 
-- [ ] OpenCV video in Streamlit connected to smartphone camera
+- [x] OpenCV video in Streamlit connected to smartphone camera
 - [ ] Streamlit UI Dashboard -> @MTsotros 
 - [ ] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
