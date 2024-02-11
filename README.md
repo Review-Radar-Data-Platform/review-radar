@@ -65,7 +65,7 @@ The main dashboard in Streamlit
 - **data.py**
 Called from streamlit_app.py. Functions to load .pkl or .csv datasets
 
-- **st_openvc.py**
+- **st_opencv.py**
 OpenCV video in Streamlit connected to smartphone camera
 
 - **views/st_search.py**
