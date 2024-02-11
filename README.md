@@ -20,17 +20,19 @@
 
 ## Project Tasks 
 
-- [x] Gitlab Repo (add team member) -> @Paraskevas
+- [x] Gitlab Repo (add team member) -> @paraskevasleivadaros
 - [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
 - [x] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
-- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @all 
 - [ ] Reinforcement Learning UI -> @MTsotros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
 - [ ] OCR Menu -> @MTsotros and @alex.veremis 
 - [ ] Demo -> @all 
+
+## Project Tasks (In Progress)
+- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
 
 ## Run the project
 
