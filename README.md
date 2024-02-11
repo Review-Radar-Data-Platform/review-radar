@@ -22,7 +22,7 @@
 
 ## Project Tasks 
 
-- [x] Gitlab Repo (add team member) -> @paraskevasleivadaros
+- [x] Gitlab Repo and Trello Dashboards (add team members) -> @paraskevasleivadaros
 - [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
@@ -106,4 +106,3 @@ Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
 
 - **Recipes.ipynb**
 Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
-
