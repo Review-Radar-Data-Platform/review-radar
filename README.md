@@ -35,7 +35,7 @@
 ## Project Tasks (In Progress)
 - [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
 
-### Presentation Structure
+## Presentation Structure
 - [ ] **Introduction Slide**: Create an engaging opening slide that introduces the team, outlines the presentation's purpose, and hooks the audience's interest.
 - [ ] **Problem Statement Slide**: Clearly define the problem your project addresses, using data or anecdotes to illustrate the urgency and relevance of the issue.
 - [ ] **Solution Overview Slide**: Present a concise overview of your solution, highlighting its innovative aspects and how it addresses the problem.
