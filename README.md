@@ -35,6 +35,26 @@
 ## Project Tasks (In Progress)
 - [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
 
+### Presentation Structure
+- [ ] **Introduction Slide**: Create an engaging opening slide that introduces the team, outlines the presentation's purpose, and hooks the audience's interest.
+- [ ] **Problem Statement Slide**: Clearly define the problem your project addresses, using data or anecdotes to illustrate the urgency and relevance of the issue.
+- [ ] **Solution Overview Slide**: Present a concise overview of your solution, highlighting its innovative aspects and how it addresses the problem.
+- [ ] **Technology and Methodology Slide**: Detail the technologies used and the methodology applied in developing your solution, emphasizing any unique approaches or tools.
+- [ ] **QR Code for Demo**: Include a QR code linking to a live demo or video walkthrough of your solution, allowing the audience to explore it in more detail.
+- [ ] **Impact and Benefits Slide**: Show the potential impact of your solution on the food and hospitality industry, including both immediate and long-term benefits.
+
+### Design and Visuals
+- [ ] **Graphs and Data Visualization**: Design clear and compelling graphs and visualizations to represent key data points and findings, ensuring they are easy to understand and support your narrative.
+
+### Rehearsal and Delivery
+- [ ] **Presentation Script**: Write a detailed script for the presentation, ensuring a coherent flow and that all key points are covered within the allotted time.
+- [ ] **Timing Practice**: Rehearse the presentation multiple times to perfect the timing, ensuring it fits within the hackathon's guidelines without rushing or dragging.
+- [ ] **Q&A Preparation**: Anticipate potential questions from the judges and prepare concise, informative answers to strengthen your presentation and showcase your project's depth.
+
+### Feedback and Iteration
+- [ ] **Feedback Collection**: After each rehearsal, gather feedback from team members on both the content and delivery of your presentation.
+- [ ] **Final Rehearsal**: Conduct a final rehearsal incorporating all feedback, focusing on delivering a polished and confident presentation.
+
 ## Run the project
 
 Install Python dependencies in the activate Python environment:
