@@ -27,7 +27,7 @@
 - [x] Streamlit UI Dashboard -> @MTsotros 
 - [x] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
-- [ ] Reinforcement Learning UI -> @MTsotros 
+- [x] Reinforcement Learning UI -> @MTsotros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
 - [ ] OCR Menu -> @MTsotros and @alex.veremis 
 - [ ] Demo -> @all 
