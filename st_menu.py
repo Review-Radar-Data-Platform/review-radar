@@ -8,10 +8,10 @@ with st.sidebar:
 
     selected = option_menu(
         menu_title="RECIPES Analysis", 
-        options=["Search", "Word Cloud",  "Ask GPT", 'Learning', 'DEMO'],                 
-        icons=['house', 'cloud-upload', "list-task", 'gear', 'gear'], 
+        options=["Search", "Word Cloud",  "Ask GPT", 'Give Feedback', 'DEMO'],                 
+        icons=['binoculars', 'filter-square', "list-task", 'box2-heart', 'phone-flip'], 
         menu_icon="cast", 
-        default_index=0,  # optional
+        default_index=0,
         styles={
             "container": {"padding": "0!important", "background-color": "#fafafa"},
             "icon": {"color": "orange", "font-size": "25px"}, 
@@ -25,7 +25,7 @@ if selected=="Search":
 if selected=="Ask GPT":
     st_gpt.main()
 
-if selected=="Learning":
+if selected=="Give Feedback":
     st_search.main()
 
 if selected=="Word Cloud":
