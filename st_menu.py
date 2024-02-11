@@ -1,6 +1,6 @@
 import streamlit as st 
 from streamlit_option_menu import option_menu
-from views import st_gpt, st_search, st_wordcloud
+from views import st_gpt, st_search, st_wordcloud, st_feedback
 
 with st.sidebar:
 
@@ -26,7 +26,7 @@ if selected=="Ask GPT":
     st_gpt.main()
 
 if selected=="Give Feedback":
-    st_search.main()
+    st_feedback.main()
 
 if selected=="Word Cloud":
     st_wordcloud.main()
