@@ -25,11 +25,13 @@
 - [x] Streamlit UI Dashboard -> @MTsotros 
 - [x] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
-- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @all 
 - [ ] Reinforcement Learning UI -> @MTsotros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
 - [ ] OCR Menu -> @MTsotros and @alex.veremis 
 - [ ] Demo -> @all 
+
+## Project Tasks (In Progress)
+- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @all 
 
 ## Run the project
 
