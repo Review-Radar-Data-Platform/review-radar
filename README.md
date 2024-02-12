@@ -31,8 +31,7 @@
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
 - [x] Reinforcement Learning UI -> @MTsotros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
-- [ ] OCR Menu -> @MTsotros and @alex.veremis 
-- [ ] Demo -> @all 
+- [x] OCR Menu -> @MTsotros 
 
 ## Project Tasks (In Progress)
 - [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
