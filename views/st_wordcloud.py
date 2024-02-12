@@ -15,7 +15,7 @@ def main():
     st.header('WorldCloud', divider='rainbow')
 
     #opening the image
-    image = Image.open('./views/wrdcloud.jpg')
+    image = Image.open('./images/wrdcloud.jpg')
     new_image = image.resize((1100, 800))
 
     #displaying the image on streamlit app

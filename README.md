@@ -19,6 +19,8 @@
 - **[streamlit-option-menu](https://github.com/victoryhb/streamlit-option-menu)**
 - **[Streamlit Star Rating Component](https://github.com/flucas96/streamlit_star_rating)**
 - **[Extract Text From Images](https://www.youtube.com/watch?v=PY_N1XdFp4w) OCR with tesseract to detect menu texts**
+- **[Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)**
+- **[Tesseract windows installer](https://github.com/UB-Mannheim/tesseract/wiki)**
 
 ## Project Tasks 
 
@@ -100,6 +102,9 @@ Shows an pregenerated image of a wordcloud
 
 - **views/st_feedback.py**
 Shows rating of 1 to 5 stars for reinforcement learning
+
+- **ocr.py**
+OCR reads menu.png, matches results with dataset and grades them based on star rating in dataset
 
 - **convert_to_pickle.py**
 Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
