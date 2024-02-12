@@ -7,7 +7,6 @@
 - **[Hackathon Website](https://www.hackathongreece.ai/)**    
 
 ## **Resources**
-
 - **[YouTube Tutorial](https://www.youtube.com/watch?v=szczpgOEdXs) Sentiment Analysis with BERT Neural Network**
 - **[GitHub Repository](https://github.com/nicknochnack/BERTSentiment) Sentiment Analysis with BERT Neural Network**
 - **[Streamlit](https://streamlit.io/) to build a data science web app**
@@ -21,8 +20,7 @@
 - **[Extract Text From Images](https://www.youtube.com/watch?v=PY_N1XdFp4w) OCR with tesseract to detect menu texts**
 
 ## Project Tasks 
-
-- [x] Gitlab Repo and Trello Dashboards (add team members) -> @paraskevasleivadaros
+- [x] Gitlab Repo and Trello Dashboards -> @paraskevasleivadaros
 - [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
