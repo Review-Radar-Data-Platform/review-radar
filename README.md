@@ -18,6 +18,7 @@
 - **[streamlit-option-menu](https://github.com/victoryhb/streamlit-option-menu)**
 - **[Streamlit Star Rating Component](https://github.com/flucas96/streamlit_star_rating)**
 - **[Extract Text From Images](https://www.youtube.com/watch?v=PY_N1XdFp4w) OCR with tesseract to detect menu texts**
+- **[realtime-text-detection](https://github.com/soham2710/realtime-text-detection/)**
 - **[Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)**
 - **[Tesseract windows installer](https://github.com/UB-Mannheim/tesseract/wiki)**
 

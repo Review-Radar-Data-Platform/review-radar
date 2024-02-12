@@ -10,9 +10,9 @@ Best Ever Potato Soup
 import pytesseract
 import PIL.Image
 import pandas as pd
-import cv2
 import re
 
+# Define configuration for Tesseract
 myconfig = r"--psm 6 --oem 3"
 
 # Function to filter DataFrame based on the search string
@@ -33,7 +33,7 @@ for part in parts:
 
     # Remove all non-alphanumeric characters using a regular expression
     clean_string = re.sub(r'[^a-zA-Z0-9\s]', '', substring)
-    print(clean_string)
+    print("==", clean_string)
 
     # # Check if search string is not empty
     if clean_string:
