@@ -8,8 +8,8 @@ with st.sidebar:
 
     selected = option_menu(
         menu_title="RECIPES Analysis", 
-        options=["Search", "Word Cloud",  "Ask GPT", 'Give Feedback', 'DEMO'],                 
-        icons=['binoculars', 'filter-square', "list-task", 'box2-heart', 'phone-flip'], 
+        options=["Search", "Word Cloud",  "Ask GPT", 'Metrics', 'Give Feedback', 'DEMO'],                 
+        icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'box2-heart', 'phone-flip'], 
         menu_icon="cast", 
         default_index=0,
         styles={
@@ -20,13 +20,15 @@ with st.sidebar:
     )
 
 if selected=="Search":
-    #st_search.main()
-    st_ocr.main()
+    st_search.main()
 
 if selected=="Ask GPT":
     st_gpt.main()
 
 if selected=="Give Feedback":
+    st_feedback.main()
+
+if selected=="Metrics":
     st_feedback.main()
 
 if selected=="Word Cloud":
