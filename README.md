@@ -36,6 +36,10 @@
 ## Project Tasks (In Progress)
 - [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
 
+## Brainstorming
+- Present also an AI generated image based on the recipe ingredients or it's name
+- https://chat.openai.com/g/g-no619flfr-flavor-analyst
+
 ## Presentation Structure
 - [ ] **Introduction Slide**: Create an engaging opening slide that introduces the team, outlines the presentation's purpose, and hooks the audience's interest.
 - [ ] **Problem Statement Slide**: Clearly define the problem your project addresses, using data or anecdotes to illustrate the urgency and relevance of the issue.
