@@ -75,13 +75,13 @@ set OPENAI_API_KEY="sk-..."
 Run the Streamlit project:
 
 ```sh
-streamlit run st_menu.py
+streamlit run app.py
 ```
 
 ## Files Descriptions
 
-- **st_menu.py**
-The main dashboard in Streamlit
+- **app.py**
+Starting point: the main dashboard in Streamlit
 
 - **data.py**
 Called from streamlit_app.py. Functions to load .pkl or .csv datasets
