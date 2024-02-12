@@ -101,6 +101,9 @@ Shows an pregenerated image of a wordcloud
 - **views/st_feedback.py**
 Shows rating of 1 to 5 stars for reinforcement learning
 
+- **views/st_ocr.py**
+OCR reads from mobile camera, matches results with pickle dataset and grades them based on star rating in dataset
+
 - **ocr.py**
 OCR reads image images/menu.png, matches results with pickle dataset and grades them based on star rating in dataset
 
