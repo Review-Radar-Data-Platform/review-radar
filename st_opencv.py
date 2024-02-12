@@ -6,6 +6,7 @@ def main():
     st.set_page_config(page_title="Streamlit WebCam App")
     st.title("Webcam Display Steamlit App")
     st.caption("Powered by OpenCV, Streamlit")
+    
     cap = cv2.VideoCapture("http://192.168.1.4:8080/video")
     
     frame_placeholder = st.empty()
