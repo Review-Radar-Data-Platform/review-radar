@@ -102,7 +102,7 @@ Shows an pregenerated image of a wordcloud
 Shows rating of 1 to 5 stars for reinforcement learning
 
 - **ocr.py**
-OCR reads menu.png, matches results with dataset and grades them based on star rating in dataset
+OCR reads image images/menu.png, matches results with pickle dataset and grades them based on star rating in dataset
 
 - **convert_to_pickle.py**
 Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
