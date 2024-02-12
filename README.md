@@ -7,7 +7,6 @@
 - **[Hackathon Website](https://www.hackathongreece.ai/)**    
 
 ## **Resources**
-
 - **[YouTube Tutorial](https://www.youtube.com/watch?v=szczpgOEdXs) Sentiment Analysis with BERT Neural Network**
 - **[GitHub Repository](https://github.com/nicknochnack/BERTSentiment) Sentiment Analysis with BERT Neural Network**
 - **[Streamlit](https://streamlit.io/) to build a data science web app**
@@ -23,8 +22,7 @@
 - **[Tesseract windows installer](https://github.com/UB-Mannheim/tesseract/wiki)**
 
 ## Project Tasks 
-
-- [x] Gitlab Repo (add team member) -> @paraskevasleivadaros
+- [x] Gitlab Repo and Trello Dashboards -> @paraskevasleivadaros
 - [x] Search by keyword -> @MTsotros 
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
@@ -111,4 +109,3 @@ Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
 
 - **Recipes.ipynb**
 Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
-
