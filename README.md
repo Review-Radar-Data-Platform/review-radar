@@ -100,7 +100,7 @@ Search with keywords component - based on streamlit-tags
 Ask OpenAI API for insights on Dataset
 
 - **views/st_wordcloud.py**
-Shows an pregenerated image of a wordcloud
+Generates a wordcloud on the fly based on reviews' most popular words 
 
 - **views/st_feedback.py**
 Shows rating of 1 to 5 stars for reinforcement learning
