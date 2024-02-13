@@ -2,6 +2,11 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr
 
+st.set_page_config(layout="wide")
+
+logo_url = './images/aihackathon.jpg'
+st.sidebar.image(logo_url, width=290)
+
 with st.sidebar:
 
     #st.header("MULTPAGE WITH OPTION MENU")
