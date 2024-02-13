@@ -11,4 +11,4 @@ wordcount
 nltk
 st-star-rating
 pandas 
-nump
+numpy
