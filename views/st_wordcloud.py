@@ -7,6 +7,11 @@ from data import load_pkl_data
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.tag import pos_tag
+from nltk.corpus import stopwords
+
 def generate_wordcloud(text):
     wordcloud = WordCloud(width=800, height=800, background_color ='white', min_font_size = 10).generate(text)
     plt.figure(figsize=(10, 5))
@@ -15,10 +20,36 @@ def generate_wordcloud(text):
     plt.tight_layout()
     st.pyplot()
 
+# Tokenize and tag parts of speech for each review
+def preprocess_text(text):
+    tokens = word_tokenize(text)
+    tagged_tokens = pos_tag(tokens)
+    return tagged_tokens
+
+# Filter out non-food-related words based on parts of speech
+def filter_food_keywords(tagged_tokens):
+    food_keywords = []
+    for token, tag in tagged_tokens:
+        if tag.startswith('NN'):  # Nouns and noun phrases
+            food_keywords.append(token.lower())
+    return food_keywords
+
+# Main function to extract food-related keywords from text data
+def extract_food_keywords(text_data):
+    food_keywords_list = []
+    for text in text_data:
+        tagged_tokens = preprocess_text(text)
+        food_keywords = filter_food_keywords(tagged_tokens)
+        food_keywords_list.extend(food_keywords)
+    return food_keywords_list
+
 def main():
     st.write("# 🥣 RECIPES Dataset 🥣")
 
     df = load_pkl_data("./data")
+
+    # Text data from 'text' column
+    text_data = df['text'].tolist()
 
     with st.expander("🔎 Dataframe Preview"):
         page_size = 50
@@ -31,7 +62,7 @@ def main():
 
     st.header('WorldCloud', divider='rainbow')
 
-    tab1, tab2 = st.tabs(["Word Cloud", "Most Popular Words"])
+    tab1, tab2, tab3 = st.tabs(["Word Cloud", "Most Popular Words", "Top food-related keywords"])
 
     with tab1:        
         # Hide deprecation message
@@ -46,6 +77,29 @@ def main():
         word_counts = pd.Series(text.split()).value_counts().reset_index()
         word_counts.columns = ['Word', 'Occurrences']
         st.table(word_counts)
+
+    with tab3:
+
+        st.write("Via Natural Language Toolkit (NLTK) library, these are the top keywords related to food and dining from the reviews of the dataset:")
+
+        with st.spinner("Generating response..."):
+            # Extract food-related keywords
+            food_keywords = extract_food_keywords(text_data)
+
+            # Remove stopwords
+            stop_words = set(stopwords.words('english'))
+            food_keywords = [word for word in food_keywords if word not in stop_words]
+
+            # Display top food-related keywords
+            keywords_frequency = nltk.FreqDist(food_keywords)
+            top_keywords = keywords_frequency.most_common(20)
+
+            # Convert top_keywords to a pandas DataFrame
+            keyword_df = pd.DataFrame(top_keywords, columns=['Keyword', 'Frequency'])
+
+            # Display the table in Streamlit
+            st.table(keyword_df)
+
 
 if __name__ == "__main__":
     main()

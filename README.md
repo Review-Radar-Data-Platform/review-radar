@@ -100,13 +100,19 @@ Search with keywords component - based on streamlit-tags
 Ask OpenAI API for insights on Dataset
 
 - **views/st_wordcloud.py**
-Generates a wordcloud on the fly based on reviews' most popular words 
+Generates a wordcloud on the fly based on reviews' most popular words, also displays top words related to food based on Natural Language Toolkit (NLTK) library 
 
 - **views/st_feedback.py**
 Shows rating of 1 to 5 stars for reinforcement learning
 
 - **views/st_ocr.py**
 OCR reads from mobile camera, matches results with pickle dataset and grades them based on star rating in dataset
+
+- **punkt.py**
+Must install these to make Natural Language Toolkit (NLTK) library work
+
+- **keywords.py**
+Displays top keywords extracted from the 'text' column of the dataset related to food based on Natural Language Toolkit (NLTK) library 
 
 - **ocr.py**
 OCR reads image images/menu.png, matches results with pickle dataset and grades them based on star rating in dataset
