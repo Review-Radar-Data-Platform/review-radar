@@ -120,3 +120,13 @@ Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
 
 - **Recipes.ipynb**
 Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
+
+## Tech Stack
+<p align="left"> 
+  <a href="https://www.python.org" target="_blank"> 
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="40" height="40"/> 
+  </a>
+  <a href="https://www.python.org" target="_blank"> 
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="python" width="40" height="40"/> 
+  </a>
+</p>
