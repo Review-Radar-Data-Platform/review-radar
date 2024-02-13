@@ -123,10 +123,10 @@ Cleans dataset RecipeReviews.csv and add a column in the end with the BERT senti
 
 ## Tech Stack
 <p align="left"> 
-  <a href="https://www.python.org" target="_blank"> 
+  <a href="https://python.org" target="_blank"> 
     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="40" height="40"/> 
   </a>
-  <a href="https://www.python.org" target="_blank"> 
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="python" width="40" height="40"/> 
+  <a href="https://jupyter.org" target="_blank"> 
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="jupyter" width="40" height="40"/> 
   </a>
 </p>
