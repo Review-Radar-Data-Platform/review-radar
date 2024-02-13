@@ -1,6 +1,6 @@
 import streamlit as st 
 from streamlit_option_menu import option_menu
-from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr
+from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insights
 
 st.set_page_config(layout="wide")
 
@@ -13,7 +13,7 @@ with st.sidebar:
 
     selected = option_menu(
         menu_title="RECIPES Analysis", 
-        options=["Search", "Word Cloud",  "Ask PandasAI", 'Metrics', 'Give Feedback', 'DEMO'],                 
+        options=["Search", "Word Cloud",  "Ask PandasAI", 'Insights', 'Give Feedback', 'DEMO'],                 
         icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'box2-heart', 'phone-flip'], 
         menu_icon="cast", 
         default_index=0,
@@ -33,8 +33,8 @@ if selected=="Ask PandasAI":
 if selected=="Give Feedback":
     st_feedback.main()
 
-if selected=="Metrics":
-    st_feedback.main()
+if selected=="Insights":
+    st_insights.main()
 
 if selected=="Word Cloud":
     st_wordcloud.main()

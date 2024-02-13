@@ -103,6 +103,9 @@ Generates a wordcloud on the fly based on reviews' most popular words, also disp
 - **views/st_feedback.py**
 Shows rating of 1 to 5 stars for reinforcement learning
 
+- **views/st_insights.py**
+Proposing points of improvement for recipes, showing top recipes, etc
+
 - **views/st_ocr.py**
 OCR reads from mobile camera, matches results with pickle dataset and grades them based on star rating in dataset
 
