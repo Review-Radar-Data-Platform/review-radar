@@ -4,6 +4,7 @@
 # What Recipe Modifications do users suggest for "Creamy White Chili"?
 # Place in a table the recipes with the best reviews
 # Plot a bar chart with the ten best recipes based on reviews 
+# Plot a pie chart with the 10 recipes with the best score
 
 import os
 
@@ -34,8 +35,8 @@ class StreamlitResponse(ResponseParser):
         return
 
     def format_plot(self, result):
-        # st.image("./temp_chart.png")
-        st.image(result["value"])
+        st.image("./temp_chart.png")
+        # st.image(result["value"])
         return
 
     def format_other(self, result):
@@ -56,10 +57,8 @@ def main():
         st.write(df.tail(10))
 
     query = st.text_area("🗣️ Chat with Dataframe")
-    # container = st.container()
 
     if st.button("Generate"):
-
         if query:
             with st.spinner("Generating response..."):
                 llm = OpenAI(api_token=os.environ["OPENAI_API_KEY"])
@@ -71,6 +70,7 @@ def main():
                     },
                 )
                 answer = query_engine.chat(query)
-    
+         
+
 if __name__ == "__main__":
     main()

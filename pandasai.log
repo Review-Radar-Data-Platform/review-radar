@@ -1719,3 +1719,582 @@ def analyze_data(dfs: list[pd.DataFrame]) ->dict:
 
 [100 rows x 2 columns]}
 2024-02-12 23:36:43 [INFO] Executed in: 12.430084466934204s
+2024-02-13 11:12:07 [INFO] Question: Plot a pie chart with the 10 recipes with the best score
+2024-02-13 11:12:07 [INFO] Running PandasAI with openai LLM...
+2024-02-13 11:12:07 [INFO] Prompt ID: 0e789ef1-bcf6-4fca-aadf-633c93a99e2e
+2024-02-13 11:12:07 [INFO] Using prompt: You are provided with the following pandas DataFrames:
+
+<dataframe>
+Dataframe dfs[0], with 18178 rows and 12 columns.
+This is the metadata of the dataframe dfs[0]:
+Unnamed: 0,recipe_number,recipe_code,recipe_name,user_reputation,reply_count,thumbs_up,thumbs_down,stars,best_score,text,sentiment
+2,1,14299,Creamy White Chili,10,0,3,0,5,710,I have a very complica...,4.0
+1,1,14299,Creamy White Chili,50,0,7,0,5,724,Bush used to have a wh...,5.0
+0,1,14299,Creamy White Chili,1,0,0,0,5,527,"I tweaked it a little,...",5.0
+</dataframe>
+
+<conversation>
+User: Plot a pie chart with the 10 recipes with the best score
+</conversation>
+
+This is the initial python function. Do not change the params. Given the context, use the right dataframes.
+```python
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+```
+
+Take a deep breath and reason step-by-step. Act as a senior data analyst.
+In the answer, you must never write the "technical" names of the tables.
+Based on the last message in the conversation:
+- return the updated analyze_data function wrapped within ```python ```
+2024-02-13 11:12:24 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2024-02-13 11:12:24 [INFO] Code generated:
+```
+# TODO import all the dependencies required
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+    # Prepare: No preprocessing or cleaning necessary
+    
+    # Process: Group by recipe_name and calculate the average best_score
+    recipe_scores = dfs[0].groupby('recipe_name')['best_score'].mean().reset_index()
+    
+    # Sort the recipes by best_score in descending order
+    top_10_recipes = recipe_scores.sort_values('best_score', ascending=False).head(10)
+    
+    # Analyze: Plot a pie chart of the top 10 recipes with the best scores
+    plt.figure(figsize=(8, 8))
+    plt.pie(top_10_recipes['best_score'], labels=top_10_recipes['recipe_name'], autopct='%1.1f%%')
+    plt.title('Top 10 Recipes with the Best Scores')
+    plt.savefig('temp_chart.png')
+    plt.close()
+    
+    # Return the path of the plot as the result
+    return {"type": "plot", "value": "temp_chart.png"}
+```
+
+2024-02-13 11:12:24 [INFO] Saving charts to F:\_SEAGATE_HD\PYTHON\analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience\temp_chart.png
+2024-02-13 11:12:24 [INFO] 
+Code running:
+```
+def analyze_data(dfs: list[pd.DataFrame]) ->dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png" }
+    """
+    recipe_scores = dfs[0].groupby('recipe_name')['best_score'].mean().reset_index()
+    top_10_recipes = recipe_scores.sort_values('best_score', ascending=False).head(10)
+    plt.figure(figsize=(8, 8))
+    plt.pie(top_10_recipes['best_score'], labels=top_10_recipes['recipe_name'], autopct='%1.1f%%')
+    plt.title('Top 10 Recipes with the Best Scores')
+    plt.savefig('F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png')
+    plt.close()
+    return {'type': 'plot', 'value': 'F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png'}
+        ```
+2024-02-13 11:12:25 [INFO] Answer: {'type': 'plot', 'value': 'F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png'}
+2024-02-13 11:12:25 [INFO] Executed in: 17.860036849975586s
+2024-02-13 11:19:54 [INFO] Question: Cite the name of a recipe
+2024-02-13 11:19:54 [INFO] Running PandasAI with openai LLM...
+2024-02-13 11:19:54 [INFO] Prompt ID: 1d8f8c6e-14d9-4272-8881-a266e15de1a7
+2024-02-13 11:19:54 [INFO] Using prompt: You are provided with the following pandas DataFrames:
+
+<dataframe>
+Dataframe dfs[0], with 18178 rows and 12 columns.
+This is the metadata of the dataframe dfs[0]:
+Unnamed: 0,recipe_number,recipe_code,recipe_name,user_reputation,reply_count,thumbs_up,thumbs_down,stars,best_score,text,sentiment
+0,1,14299,Creamy White Chili,1,0,0,0,5,527,"I tweaked it a little,...",5.0
+1,1,14299,Creamy White Chili,50,0,7,0,5,724,Bush used to have a wh...,5.0
+2,1,14299,Creamy White Chili,10,0,3,0,5,710,I have a very complica...,4.0
+</dataframe>
+
+<conversation>
+User: Cite the name of a recipe
+</conversation>
+
+This is the initial python function. Do not change the params. Given the context, use the right dataframes.
+```python
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+```
+
+Take a deep breath and reason step-by-step. Act as a senior data analyst.
+In the answer, you must never write the "technical" names of the tables.
+Based on the last message in the conversation:
+- return the updated analyze_data function wrapped within ```python ```
+2024-02-13 11:20:07 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2024-02-13 11:20:07 [INFO] Code generated:
+```
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+    # Get the last message in the conversation
+    last_message = conversation[-1]['content']
+    
+    # Check if the user requested to cite the name of a recipe
+    if last_message == 'Cite the name of a recipe':
+        # Extract the recipe names from the dataframe
+        recipe_names = dfs[0]['recipe_name'].unique()
+        
+        # Return the recipe names as a string
+        return {"type": "string", "value": ", ".join(recipe_names)}
+    
+    # If the user did not request to cite the name of a recipe, return an empty dictionary
+    return {}
+```
+
+2024-02-13 11:20:07 [INFO] Saving charts to F:\_SEAGATE_HD\PYTHON\analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience\temp_chart.png
+2024-02-13 11:20:07 [INFO] 
+Code running:
+```
+def analyze_data(dfs: list[pd.DataFrame]) ->dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png" }
+    """
+    last_message = conversation[-1]['content']
+    if last_message == 'Cite the name of a recipe':
+        recipe_names = dfs[0]['recipe_name'].unique()
+        return {'type': 'string', 'value': ', '.join(recipe_names)}
+    return {}
+        ```
+2024-02-13 11:20:07 [WARNING] Error of executing code
+2024-02-13 11:20:07 [WARNING] Failed to execute code with a correction framework [retry number: 1]
+2024-02-13 11:20:07 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\smart_datalake\__init__.py", line 438, in chat
+    result = self._code_manager.execute_code(
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\helpers\code_manager.py", line 286, in execute_code
+    return analyze_data(self._get_originals(dfs))
+  File "<string>", line 20, in analyze_data
+NameError: name 'conversation' is not defined
+. Retrying
+2024-02-13 11:20:07 [INFO] Using prompt: 
+You are provided with the following pandas DataFrames with the following metadata:
+
+<dataframe>
+Dataframe dfs[0], with 18178 rows and 12 columns.
+This is the metadata of the dataframe dfs[0]:
+Unnamed: 0,recipe_number,recipe_code,recipe_name,user_reputation,reply_count,thumbs_up,thumbs_down,stars,best_score,text,sentiment
+0,1,14299,Creamy White Chili,1,0,0,0,5,527,"I tweaked it a little,...",5.0
+1,1,14299,Creamy White Chili,50,0,7,0,5,724,Bush used to have a wh...,5.0
+2,1,14299,Creamy White Chili,10,0,3,0,5,710,I have a very complica...,4.0
+</dataframe>
+
+The user asked the following question:
+User: Cite the name of a recipe
+
+You generated this python code:
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+    # Get the last message in the conversation
+    last_message = conversation[-1]['content']
+    
+    # Check if the user requested to cite the name of a recipe
+    if last_message == 'Cite the name of a recipe':
+        # Extract the recipe names from the dataframe
+        recipe_names = dfs[0]['recipe_name'].unique()
+        
+        # Return the recipe names as a string
+        return {"type": "string", "value": ", ".join(recipe_names)}
+    
+    # If the user did not request to cite the name of a recipe, return an empty dictionary
+    return {}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\smart_datalake\__init__.py", line 438, in chat
+    result = self._code_manager.execute_code(
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\helpers\code_manager.py", line 286, in execute_code
+    return analyze_data(self._get_originals(dfs))
+  File "<string>", line 20, in analyze_data
+NameError: name 'conversation' is not defined
+
+
+Correct the python code and return a new python code that fixes the above mentioned error. Do not generate the same code again.
+
+2024-02-13 11:20:20 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2024-02-13 11:20:20 [INFO] Saving charts to F:\_SEAGATE_HD\PYTHON\analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience\temp_chart.png
+2024-02-13 11:20:20 [INFO] 
+Code running:
+```
+def analyze_data(dfs: list[pd.DataFrame], conversation: list[dict]) ->dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png" }
+    """
+    last_message = conversation[-1]['content']
+    if last_message == 'Cite the name of a recipe':
+        recipe_names = dfs[0]['recipe_name'].unique()
+        return {'type': 'string', 'value': ', '.join(recipe_names)}
+    return {}
+        ```
+2024-02-13 11:20:20 [WARNING] Error of executing code
+2024-02-13 11:20:20 [WARNING] Failed to execute code with a correction framework [retry number: 2]
+2024-02-13 11:20:20 [ERROR] Failed with error: Traceback (most recent call last):
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\smart_datalake\__init__.py", line 438, in chat
+    result = self._code_manager.execute_code(
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\helpers\code_manager.py", line 286, in execute_code
+    return analyze_data(self._get_originals(dfs))
+TypeError: analyze_data() missing 1 required positional argument: 'conversation'
+. Retrying
+2024-02-13 11:20:20 [INFO] Using prompt: 
+You are provided with the following pandas DataFrames with the following metadata:
+
+<dataframe>
+Dataframe dfs[0], with 18178 rows and 12 columns.
+This is the metadata of the dataframe dfs[0]:
+Unnamed: 0,recipe_number,recipe_code,recipe_name,user_reputation,reply_count,thumbs_up,thumbs_down,stars,best_score,text,sentiment
+0,1,14299,Creamy White Chili,1,0,0,0,5,527,"I tweaked it a little,...",5.0
+1,1,14299,Creamy White Chili,50,0,7,0,5,724,Bush used to have a wh...,5.0
+2,1,14299,Creamy White Chili,10,0,3,0,5,710,I have a very complica...,4.0
+</dataframe>
+
+The user asked the following question:
+User: Cite the name of a recipe
+
+You generated this python code:
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+    # Get the last message in the conversation
+    last_message = conversation[-1]['content']
+    
+    # Check if the user requested to cite the name of a recipe
+    if last_message == 'Cite the name of a recipe':
+        # Extract the recipe names from the dataframe
+        recipe_names = dfs[0]['recipe_name'].unique()
+        
+        # Return the recipe names as a string
+        return {"type": "string", "value": ", ".join(recipe_names)}
+    
+    # If the user did not request to cite the name of a recipe, return an empty dictionary
+    return {}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\smart_datalake\__init__.py", line 438, in chat
+    result = self._code_manager.execute_code(
+  File "C:\Users\tsotr\AppData\Local\Programs\Python\Python39\lib\site-packages\pandasai\helpers\code_manager.py", line 286, in execute_code
+    return analyze_data(self._get_originals(dfs))
+TypeError: analyze_data() missing 1 required positional argument: 'conversation'
+
+
+Correct the python code and return a new python code that fixes the above mentioned error. Do not generate the same code again.
+
+2024-02-13 11:20:33 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2024-02-13 11:20:33 [INFO] Saving charts to F:\_SEAGATE_HD\PYTHON\analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience\temp_chart.png
+2024-02-13 11:20:33 [INFO] 
+Code running:
+```
+def analyze_data(dfs: list[pd.DataFrame], conversation: list[dict]) ->dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png" }
+    """
+    last_message = conversation[-1]['content']
+    if last_message == 'Cite the name of a recipe':
+        recipe_names = dfs[0]['recipe_name'].unique()
+        return {'type': 'string', 'value': ', '.join(recipe_names)}
+    return {}
+        ```
+2024-02-13 11:20:33 [WARNING] Error of executing code
+2024-02-13 11:21:24 [INFO] Question: Place in a table the recipes with the best reviews
+2024-02-13 11:21:24 [INFO] Running PandasAI with openai LLM...
+2024-02-13 11:21:24 [INFO] Prompt ID: 02587cf9-43e7-4632-83e7-3e87de6922c0
+2024-02-13 11:21:24 [INFO] Using prompt: You are provided with the following pandas DataFrames:
+
+<dataframe>
+Dataframe dfs[0], with 18178 rows and 12 columns.
+This is the metadata of the dataframe dfs[0]:
+Unnamed: 0,recipe_number,recipe_code,recipe_name,user_reputation,reply_count,thumbs_up,thumbs_down,stars,best_score,text,sentiment
+0,1,14299,Creamy White Chili,1,0,0,0,5,527,"I tweaked it a little,...",5.0
+2,1,14299,Creamy White Chili,10,0,3,0,5,710,I have a very complica...,4.0
+1,1,14299,Creamy White Chili,50,0,7,0,5,724,Bush used to have a wh...,5.0
+</dataframe>
+
+<conversation>
+User: Place in a table the recipes with the best reviews
+</conversation>
+
+This is the initial python function. Do not change the params. Given the context, use the right dataframes.
+```python
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+```
+
+Take a deep breath and reason step-by-step. Act as a senior data analyst.
+In the answer, you must never write the "technical" names of the tables.
+Based on the last message in the conversation:
+- return the updated analyze_data function wrapped within ```python ```
+2024-02-13 11:21:37 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2024-02-13 11:21:37 [INFO] Code generated:
+```
+# TODO import all the dependencies required
+import pandas as pd
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+    
+    # Prepare: No preprocessing or cleaning necessary
+    
+    # Process: Group by recipe_name and calculate the average stars
+    avg_stars = dfs[0].groupby('recipe_name')['stars'].mean().reset_index()
+    
+    # Analyze: Sort the recipes by average stars in descending order
+    sorted_recipes = avg_stars.sort_values('stars', ascending=False)
+    
+    # Return the sorted recipes as a dataframe
+    return {"type": "dataframe", "value": sorted_recipes}
+```
+
+2024-02-13 11:21:37 [INFO] Saving charts to F:\_SEAGATE_HD\PYTHON\analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience\temp_chart.png
+2024-02-13 11:21:37 [INFO] 
+Code running:
+```
+def analyze_data(dfs: list[pd.DataFrame]) ->dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png" }
+    """
+    avg_stars = dfs[0].groupby('recipe_name')['stars'].mean().reset_index()
+    sorted_recipes = avg_stars.sort_values('stars', ascending=False)
+    return {'type': 'dataframe', 'value': sorted_recipes}
+        ```
+2024-02-13 11:21:37 [INFO] Answer: {'type': 'dataframe', 'value':                        recipe_name     stars
+78  Rustic Italian Tortellini Soup  4.731343
+35                    Corn Pudding  4.711409
+73                   Pumpkin Bread  4.645349
+62               Macaroni Coleslaw  4.633508
+99        Zucchini Pizza Casserole  4.632530
+..                             ...       ...
+61        Li’l Cheddar Meat Loaves  3.779528
+94    Twice-Baked Potato Casserole  3.776786
+18              Caramel Heavenlies  3.302326
+49             Fluffy Key Lime Pie  2.942478
+68           Pineapple Orange Cake  2.614973
+
+[100 rows x 2 columns]}
+2024-02-13 11:21:37 [INFO] Executed in: 12.968866109848022s
