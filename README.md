@@ -30,11 +30,9 @@
 - [x] Wordcloud for Recipe Task -> @dimyjimy 
 - [ ] Metrics for StreamlitUI -> @dimyjimy 
 - [x] Reinforcement Learning UI -> @MTsotros 
+- [x] PandasAI Tabs, Table -> @MTsotros, @dimyjimy, @paraskevasleivadaros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
 - [x] OCR Menu -> @MTsotros 
-
-## Project Tasks (In Progress)
-- [ ] ChatGPT API Call -> Tabs / Tables / Sheets -> @dimyjimy and @paraskevasleivadaros 
 
 ## Brainstorming
 - Present also an AI generated image based on the recipe ingredients or it's name
