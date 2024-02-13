@@ -12,3 +12,5 @@ nltk
 st-star-rating
 pandas 
 numpy
+wordcloud
+opencv-python
