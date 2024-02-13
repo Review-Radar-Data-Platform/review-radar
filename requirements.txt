@@ -7,7 +7,6 @@ transformers
 requests 
 beautifulsoup4 
 streamlit-option-menu
-wordcount
 nltk
 st-star-rating
 pandas 
