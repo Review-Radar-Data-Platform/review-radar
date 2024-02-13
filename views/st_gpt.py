@@ -53,8 +53,15 @@ def main():
     df = load_pkl_data("./data")
     #df = load_csv_data("./data3") #slower
 
+    # Display the DataFrame with pagination
     with st.expander("🔎 Dataframe Preview"):
-        st.write(df.tail(10))
+        page_size = 50
+        total_rows = df.shape[0]
+        num_pages = total_rows // page_size + (1 if total_rows % page_size else 0)
+        page_number = st.number_input("Page Number", min_value=1, max_value=num_pages, value=1)
+        start_index = (page_number - 1) * page_size
+        end_index = min(start_index + page_size, total_rows)
+        st.write(df.iloc[start_index:end_index], wide_mode=True)
 
     query = st.text_area("🗣️ Chat with Dataframe")
 
