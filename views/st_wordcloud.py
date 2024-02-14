@@ -72,7 +72,7 @@ def main():
 
     with tab2:
 
-        st.write("#### 📌 Using Natural Language Toolkit (NLTK) library, these are the top keywords related to food and dining from the reviews of the dataset: ####")
+        st.write("##### 📌 Using Natural Language Toolkit (NLTK) library, these are the top keywords related to food and dining from the reviews of the dataset: #####")
 
         word_amount = st.slider('Total results:', 0, 100, 25)
 
