@@ -69,7 +69,6 @@ pip install -r requirements.txt
 Proxy awareness:
 
 ```sh
-pip install --proxy=http://icache.intracomtel.com:80 streamlit
 pip install --proxy=http://icache.intracomtel.com:80 -r requirements.txt
 ```
 
