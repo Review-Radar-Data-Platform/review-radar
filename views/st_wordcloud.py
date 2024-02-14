@@ -62,7 +62,7 @@ def main():
 
     st.header('WorldCloud', divider='rainbow')
 
-    tab1, tab2, tab3 = st.tabs(["Word Cloud", "Most Popular Words", "Top food-related keywords"])
+    tab1, tab2 = st.tabs(["Word Cloud", "Top food-related keywords"])
 
     with tab1:        
         # Hide deprecation message
@@ -71,16 +71,10 @@ def main():
         generate_wordcloud(df['text'].str.cat(sep=' '))
 
     with tab2:
-        # Filtering text to include only food-related words
-        food_words = ["food", "recipe", "cook", "ingredient","time", "family", "chicken", "cake", "bread", "cheese", "cream", "sugar", "soup", "sauce", "flour", "chocolate", "banana", "fresh", "butter"]
-        text = ' '.join(re.findall(r'\b(?:%s)\b' % '|'.join(food_words), df['text'].str.lower().str.cat(sep=' ')))
-        word_counts = pd.Series(text.split()).value_counts().reset_index()
-        word_counts.columns = ['Word', 'Occurrences']
-        st.table(word_counts)
-
-    with tab3:
 
         st.write("Via Natural Language Toolkit (NLTK) library, these are the top keywords related to food and dining from the reviews of the dataset:")
+
+        word_amount = st.slider('Total results:', 0, 100, 25)
 
         with st.spinner("Generating response..."):
             # Extract food-related keywords
@@ -92,7 +86,7 @@ def main():
 
             # Display top food-related keywords
             keywords_frequency = nltk.FreqDist(food_keywords)
-            top_keywords = keywords_frequency.most_common(20)
+            top_keywords = keywords_frequency.most_common(word_amount)
 
             # Convert top_keywords to a pandas DataFrame
             keyword_df = pd.DataFrame(top_keywords, columns=['Keyword', 'Frequency'])
