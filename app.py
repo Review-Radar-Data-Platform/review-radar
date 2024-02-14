@@ -4,7 +4,7 @@ from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insig
 
 st.set_page_config(layout="wide")
 
-logo_url = './images/logo2.png'
+logo_url = './images/logo.png'
 st.sidebar.image(logo_url, width=290)
 
 with st.sidebar:
