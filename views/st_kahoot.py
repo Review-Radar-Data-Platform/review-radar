@@ -17,7 +17,6 @@ def main():
 
     template = f"""
     You are a helpful assistant programmed to generate questions based on any text provided. For every chunk of text you receive, you're tasked with designing 5 distinct questions. Each of these questions will be accompanied by 3 possible answers: one correct answer and two incorrect ones. 
-
     For clarity and ease of processing, structure your response in a way that emulates a Python list of lists. 
 
     Your output should be shaped as follows:

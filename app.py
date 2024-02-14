@@ -4,7 +4,7 @@ from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insig
 
 st.set_page_config(layout="wide")
 
-logo_url = './images/aihackathon.jpg'
+logo_url = './images/logo.png'
 st.sidebar.image(logo_url, width=290)
 
 with st.sidebar:
@@ -12,10 +12,10 @@ with st.sidebar:
     #st.header("MULTPAGE WITH OPTION MENU")
 
     selected = option_menu(
-        menu_title="RECIPES Analysis", 
+        menu_title="", 
         options=["Search", "Word Cloud",  "Ask PandasAI", 'Insights', 'Give Feedback', 'OCR Demo', 'Kahoot!'],                 
         icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'box2-heart', 'phone-flip', 'gem'], 
-        menu_icon="cast", 
+        # menu_icon="cast", 
         default_index=0,
         styles={
             "container": {"padding": "0!important", "background-color": "#fafafa"},
