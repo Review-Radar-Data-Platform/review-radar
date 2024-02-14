@@ -23,7 +23,7 @@ pip install --proxy=http://icache.intracomtel.com:80 -r requirements.txt
 Specifically for sqlalchemy, do an upgrade if necessary:
 ```sh
 pip install --upgrade --force-reinstall flask-sqlalchemy sqlalchemy
-```sh
+```
 
 Create a [new API key](https://platform.openai.com/account/api-keys) and set it to the `OPENAI_API_KEY` environment variable beforehand.
 
