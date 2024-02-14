@@ -81,11 +81,11 @@ def main():
             # Add 'recipe_name' column to improvement_suggestions DataFrame
             improvement_suggestions.insert(0, 'recipe_name', lower_score_recipes['recipe_name'].reset_index(drop=True))
 
-            # Exclude rows where 'suggestions' column is null
-            improvement_suggestions = improvement_suggestions.dropna(subset=['suggestions'])
-            
-            # Exclude rows where 'suggestions' column is empty (including empty strings)
-            improvement_suggestions = improvement_suggestions[improvement_suggestions['suggestions'].notna()]
+            # Apply strip() method to remove leading and trailing whitespace from each element in 'suggestions' column
+            improvement_suggestions['suggestions'] = improvement_suggestions['suggestions'].str.strip()
+
+            # Exclude rows where 'suggestions' column is empty after stripping whitespace
+            improvement_suggestions = improvement_suggestions[improvement_suggestions['suggestions'] != '']
 
             # Display suggestions in a Streamlit table
             st.table(improvement_suggestions)
