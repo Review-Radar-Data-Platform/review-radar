@@ -38,7 +38,7 @@ def main():
 
     with tab1: 
         
-        st.write("Determine the recipes with the highest overall scores. We calculate the overall score for each recipe by combining the scores from 'best_score', 'stars', and 'sentiment' columns.")
+        st.write("##### 📌 Determine the recipes with the highest overall scores. The overall score for each recipe is calculated by combining the scores from 'best_score', 'stars', and 'sentiment' columns. #####")
         
         # Group by recipe_name and select rows with highest overall score
         highly_regarded_recipes = df.loc[df.groupby('recipe_name')['overall_score'].idxmax()]
@@ -51,10 +51,10 @@ def main():
 
     with tab2:     
         st.markdown('''
-            Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  
+            ##### 📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  
             These could include words like 'improve', 'better', 'missing', 'lacking', etc. 
             We use NLTK's SentimentIntensityAnalyzer to perform sentiment analysis on the text.  
-            Based on negative sentiment or presence of improvement keywords, we generate suggestions for improvement.        
+            Based on negative sentiment or presence of improvement keywords, we generate suggestions for improvement.#####        
         ''')            
 
         with st.spinner("Generating response..."):
