@@ -30,13 +30,13 @@ set OPENAI_API_KEY="sk-..."
 
 Before running the app, run the following command to download individual data packages neccesary for NLTK (if behind a proxy, enable the line in the `punkt.py` file):
 
-```bash
+```python
 python punkt.py
 ```
 
 Run the Streamlit project:
 
-```bash
+```python
 streamlit run app.py
 ```
 
