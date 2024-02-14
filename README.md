@@ -66,6 +66,13 @@ Install Python dependencies in the activate Python environment:
 pip install -r requirements.txt
 ```
 
+Proxy awareness:
+
+```sh
+pip install --proxy=http://icache.intracomtel.com:80 streamlit
+pip install --proxy=http://icache.intracomtel.com:80 -r requirements.txt
+```
+
 Create a [new API key](https://platform.openai.com/account/api-keys) and set it to the `OPENAI_API_KEY` environment variable beforehand.
 
 On Windows:
