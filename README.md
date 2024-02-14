@@ -28,8 +28,7 @@ On Windows:
 set OPENAI_API_KEY="sk-..."
 ```
 
-Install Tesseract to perform text recognition (OCR = optical character recognition). Download installer from [here](https://github.com/UB-Mannheim/tesseract/wiki).
-The path for Tesseract will be:
+Install Tesseract to perform text recognition (OCR = optical character recognition). The latest installer can be downloaded [here](https://github.com/UB-Mannheim/tesseract/wiki). Tesseract should be  installed in the directory which is suggested during the installation. The path for Tesseract will be:
 ```
 C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
