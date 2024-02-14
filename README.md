@@ -123,7 +123,7 @@ Proposing points of improvement for recipes, showing top recipes, etc
 OCR reads from mobile camera, matches results with pickle dataset and grades them based on star rating in dataset
 
 - **punkt.py**
-Must install these to make Natural Language Toolkit (NLTK) library work
+Must run before running main app, to download individual data packages neccesary for NLTK (if behind a proxy, enable the line in the punkt.py file)
 
 - **keywords.py**
 Displays top keywords extracted from the 'text' column of the dataset related to food based on Natural Language Toolkit (NLTK) library 
