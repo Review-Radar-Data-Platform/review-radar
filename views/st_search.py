@@ -1,50 +1,38 @@
 import streamlit as st
 from streamlit_tags import st_tags
+import pandas as pd
 
 def main():
 
-    ListB = ["This is a phrase with One and Four.",
-            "Another phrase with two.",
-            "A third phrase with tag1, tag2, and tag3.",
-            "This phrase does not contain any of the tags."]
+    df = pd.read_pickle("./data/recipes.pkl")
 
-    def contains_tags(phrase, tags):
-        # Check if all tags are present in the phrase (case insensitive)
-        return all(tag.lower() in phrase.lower() for tag in tags)
+    # Function to filter DataFrame based on tags
+    def filter_dataframe_by_tags(tags):
+        # Initialize an empty DataFrame to store filtered rows
+        filtered_df = df.copy()
+        for tag in tags:
+            # Filter DataFrame to rows containing the tag in 'text' column
+            filtered_df = filtered_df[filtered_df['text'].str.contains(tag, case=False)]
+        return filtered_df
 
-    def filter_phrases_by_tags(ListA, ListB):
-        # Initialize an empty list to store phrases containing tags from ListA
-        filtered_phrases = []
-        
-        # Iterate through each phrase in ListB
-        for phrase in ListB:
-            # Check if the phrase contains all tags from ListA
-            if contains_tags(phrase, ListA):
-                filtered_phrases.append(phrase)
-        
-        return filtered_phrases
-
-    maxtags = 10 #st.slider('Number of tags allowed?', 1, 10, 3, key='jfnkerrnfvikwqejn')
+    maxtags = 10
 
     keywords = st_tags(
-        label='# Search Dataset:',
+        label='# Search Reviews:',
         text='Press enter to add more',
-        value=['Zero', 'One', 'Two'],
-        suggestions=['five', 'six', 'seven', 'eight', 'nine', 'three', 'eleven', 'ten', 'four'],
+        value=['recipe'],
+        suggestions=[],
         maxtags=maxtags,
         key="aljnf")
 
-    st.write("### Lists:")
+    filtered_df = filter_dataframe_by_tags(keywords)
 
-    st.write(ListB)
-    st.write(keywords)
-
-    filtered_phrases = filter_phrases_by_tags(keywords, ListB)
-
-    st.write("### Phrases containing all tags from keywords:")
-
-    for phrase in filtered_phrases:
-        st.write(phrase)
+    st.write("### 💡 Reviews matching all tags from keywords:")
+    
+    if filtered_df.empty:
+        st.write("No recipes found matching the search criteria.")
+    else:
+        st.write(filtered_df)
 
 if __name__ == "__main__":
-    main()        
+    main()      
