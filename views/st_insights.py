@@ -38,7 +38,7 @@ def main():
 
     with tab1: 
         
-        st.write("##### 📌 Determine the recipes with the highest overall scores. The overall score for each recipe is calculated by combining the scores from 'best_score', 'stars', and 'sentiment' columns. #####")
+        st.write("##### 📌 Determine the recipes with the highest overall scores. The overall score is calculated by combining the scores from 'best_score', 'stars', and 'sentiment' columns. #####")
         
         # Group by recipe_name and select rows with highest overall score
         highly_regarded_recipes = df.loc[df.groupby('recipe_name')['overall_score'].idxmax()]
