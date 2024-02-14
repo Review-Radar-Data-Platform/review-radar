@@ -20,6 +20,11 @@ Proxy awareness:
 pip install --proxy=http://icache.intracomtel.com:80 -r requirements.txt
 ```
 
+Specifically for sqlalchemy, do an upgrade if necessary:
+```sh
+pip install --upgrade --force-reinstall flask-sqlalchemy sqlalchemy
+```sh
+
 Create a [new API key](https://platform.openai.com/account/api-keys) and set it to the `OPENAI_API_KEY` environment variable beforehand.
 
 On Windows:
@@ -72,7 +77,7 @@ streamlit run app.py
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
 - [x] Wordcloud for Recipe Task -> @dimyjimy 
-- [ ] Metrics for StreamlitUI -> @dimyjimy 
+- [ ] Insights for StreamlitUI -> @dimyjimy 
 - [x] Reinforcement Learning UI -> @MTsotros 
 - [x] PandasAI Tabs, Table -> @MTsotros, @dimyjimy, @paraskevasleivadaros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
