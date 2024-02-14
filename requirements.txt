@@ -13,3 +13,4 @@ pandas
 numpy
 wordcloud
 opencv-python
+nltk
