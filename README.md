@@ -68,7 +68,8 @@ streamlit run app.py
 - [x] Reinforcement Learning UI -> @MTsotros 
 - [x] PandasAI Tabs, Table -> @MTsotros, @dimyjimy, @paraskevasleivadaros 
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
-- [x] OCR Menu -> @MTsotros 
+- [x] OCR Menu -> @MTsotros
+- [ ] Kahoot Game -> @MTsotros 
 
 ## Brainstorming
 - Present also an AI generated image based on the recipe ingredients or it's name
