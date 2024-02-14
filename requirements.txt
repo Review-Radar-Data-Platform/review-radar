@@ -8,10 +8,13 @@ requests
 beautifulsoup4 
 streamlit-option-menu
 nltk
+nltkdata
 st-star-rating
 pandas 
 numpy
 wordcloud
 opencv-python
-nltk
-nltkdata
+langchain==0.1.7
+langchain_community
+flask-sqlalchemy
+sqlalchemy
