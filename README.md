@@ -32,6 +32,9 @@ Install Tesseract to perform text recognition (OCR = optical character recogniti
 ```
 C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
+- Add a new PATH in the environment variables that points to C:\Program Files\Tesseract-OCR
+- Set a new varable named TESSDATA_PREFIX that points to C:\Program Files\Tesseract-OCR\tessdata
+- (You may need to open VSCode in Administrator mode)
 
 Before running the app, run the following command to download individual data packages neccesary for NLTK (if behind a proxy, enable the line in the `punkt.py` file):
 
