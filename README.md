@@ -6,7 +6,42 @@
 - **16-18 February, 2024**
 - **[Hackathon Website](https://www.hackathongreece.ai/)**    
 
-## **Resources**
+## How to run the project
+
+Install Python dependencies in the activated Python environment:
+
+```sh
+pip install -r requirements.txt
+```
+
+Proxy awareness:
+
+```sh
+pip install --proxy=http://icache.intracomtel.com:80 -r requirements.txt
+```
+
+Create a [new API key](https://platform.openai.com/account/api-keys) and set it to the `OPENAI_API_KEY` environment variable beforehand.
+
+On Windows:
+
+```bash
+set OPENAI_API_KEY="sk-..."
+```
+
+Before running the app, run the following command to download individual data packages neccesary for NLTK (if behind a proxy, enable the line in the `punkt.py` file):
+
+```sh
+python punkt.py
+```
+
+Run the Streamlit project:
+
+```sh
+streamlit run app.py
+```
+
+## Resources
+
 - **[YouTube Tutorial](https://www.youtube.com/watch?v=szczpgOEdXs) Sentiment Analysis with BERT Neural Network**
 - **[GitHub Repository](https://github.com/nicknochnack/BERTSentiment) Sentiment Analysis with BERT Neural Network**
 - **[Streamlit](https://streamlit.io/) to build a data science web app**
@@ -57,34 +92,6 @@
 ### Feedback and Iteration
 - [ ] **Feedback Collection**: After each rehearsal, gather feedback from team members on both the content and delivery of your presentation.
 - [ ] **Final Rehearsal**: Conduct a final rehearsal incorporating all feedback, focusing on delivering a polished and confident presentation.
-
-## Run the project
-
-Install Python dependencies in the activate Python environment:
-
-```sh
-pip install -r requirements.txt
-```
-
-Proxy awareness:
-
-```sh
-pip install --proxy=http://icache.intracomtel.com:80 -r requirements.txt
-```
-
-Create a [new API key](https://platform.openai.com/account/api-keys) and set it to the `OPENAI_API_KEY` environment variable beforehand.
-
-On Windows:
-
-```bash
-set OPENAI_API_KEY="sk-..."
-```
-
-Run the Streamlit project:
-
-```sh
-streamlit run app.py
-```
 
 ## Files Descriptions
 
