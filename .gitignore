@@ -1,5 +1,6 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
+views/__pycache__/
 *.py[cod]
 *$py.class
 

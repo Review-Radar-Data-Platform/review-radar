@@ -51,10 +51,9 @@ def main():
 
     with tab2:     
         st.markdown('''
-            📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  
-            These could include words like 'improve', 'better', 'missing', 'lacking', etc. 
-            We use NLTK's SentimentIntensityAnalyzer to perform sentiment analysis on the text.  
-            Based on negative sentiment or presence of improvement keywords, we generate suggestions for improvement.        
+            ##### 📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  #####
+            ##### These could include words like 'improve', 'better', 'missing', 'lacking', etc. NLTK's SentimentIntensityAnalyzer is used to perform sentiment analysis on the text.  #####
+            ##### Based on negative sentiment or presence of improvement keywords, suggestions for improvement are generated.  #####      
         ''')            
 
         with st.spinner("Generating response..."):
