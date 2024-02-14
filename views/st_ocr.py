@@ -22,8 +22,8 @@ def filter_data(df, search_string):
 
 def main():
 
-    st.title("Smartphone Live Camera")
-    st.caption("Powered by OpenCV, Streamlit")
+    st.title("📱 Smartphone Live Camera")
+    st.caption("Point smartphone camera at the restaurant menu and wait for the results to appear.")
 
     # Load dataset
     df = pd.read_pickle("./data/recipes.pkl")
