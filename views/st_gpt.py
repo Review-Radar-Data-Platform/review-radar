@@ -63,7 +63,7 @@ def main():
         end_index = min(start_index + page_size, total_rows)
         st.write(df.iloc[start_index:end_index])
 
-    query = st.text_area("🗣️ Chat with Dataframe")
+    query = st.text_area("##### 🗣️ Chat with Dataframe #####")
 
     if st.button("Generate"):
         if query:
