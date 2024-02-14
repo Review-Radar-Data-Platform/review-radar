@@ -28,6 +28,12 @@ On Windows:
 set OPENAI_API_KEY="sk-..."
 ```
 
+Install Tesseract to perform text recognition (OCR = optical character recognition). Download installer from [here](https://github.com/UB-Mannheim/tesseract/wiki).
+The path for Tesseract will be:
+```
+C:\Program Files\Tesseract-OCR\tesseract.exe
+```
+
 Before running the app, run the following command to download individual data packages neccesary for NLTK (if behind a proxy, enable the line in the `punkt.py` file):
 
 ```python
