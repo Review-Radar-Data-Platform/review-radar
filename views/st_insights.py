@@ -34,7 +34,7 @@ def main():
     # Calculate overall recipe score
     df['overall_score'] = (df['best_score'] * weight_best_score) + (df['stars'] * weight_stars) + (df['sentiment'] * weight_sentiment)
     
-    tab1, tab2, tab3 = st.tabs(["Highly Regarded Recipes", "Areas for improvement", "Top food-related keywords"])
+    tab1, tab2 = st.tabs(["Highly Regarded Recipes", "Areas for improvement"])
 
     with tab1: 
         
@@ -51,10 +51,10 @@ def main():
 
     with tab2:     
         st.markdown('''
-            ##### 📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  
+            📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  
             These could include words like 'improve', 'better', 'missing', 'lacking', etc. 
             We use NLTK's SentimentIntensityAnalyzer to perform sentiment analysis on the text.  
-            Based on negative sentiment or presence of improvement keywords, we generate suggestions for improvement.#####        
+            Based on negative sentiment or presence of improvement keywords, we generate suggestions for improvement.        
         ''')            
 
         with st.spinner("Generating response..."):
@@ -77,19 +77,17 @@ def main():
                 return pd.DataFrame(suggestions)
             
             # Generate suggestions for improvement
-            improvement_suggestions = generate_suggestions(lower_score_recipes['text'])
-
-            # Exclude rows where 'suggestions' column is null
-            improvement_suggestions = improvement_suggestions.dropna(subset=['suggestions'])
+            improvement_suggestions = generate_suggestions(lower_score_recipes['text'])           
 
             # Add 'recipe_name' column to improvement_suggestions DataFrame
             improvement_suggestions.insert(0, 'recipe_name', lower_score_recipes['recipe_name'].reset_index(drop=True))
 
+            # Exclude rows where 'suggestions' column is null
+            improvement_suggestions = improvement_suggestions.dropna(subset=['suggestions'])
+            
+            # Exclude rows where 'suggestions' column is empty (including empty strings)
+            improvement_suggestions = improvement_suggestions[improvement_suggestions['suggestions'].notna()]
+
             # Display suggestions in a Streamlit table
             st.table(improvement_suggestions)
 
-    with tab3:
-        st.write("Recommend new recipes based on analysis (example: selecting top 5 highly regarded recipes)")
-        recommended_recipes = highly_regarded_recipes[['recipe_name', 'overall_score']].head(5)
-
-        st.table(recommended_recipes)

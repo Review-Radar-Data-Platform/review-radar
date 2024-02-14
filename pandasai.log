@@ -2298,3 +2298,90 @@ def analyze_data(dfs: list[pd.DataFrame]) ->dict:
 
 [100 rows x 2 columns]}
 2024-02-13 11:21:37 [INFO] Executed in: 12.968866109848022s
+2024-02-14 19:09:03 [INFO] Question: Plot a pie chart with the 10 recipes with the best score
+2024-02-14 19:09:03 [INFO] Running PandasAI with openai LLM...
+2024-02-14 19:09:03 [INFO] Prompt ID: 57f61368-ed02-4ab6-b93b-18b81373bcc6
+2024-02-14 19:09:03 [INFO] Using cached response
+2024-02-14 19:09:03 [INFO] Code generated:
+```
+# TODO import all the dependencies required
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def analyze_data(dfs: list[pd.DataFrame]) -> dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "temp_chart.png" }
+    """
+    # Prepare: No preprocessing or cleaning necessary
+    
+    # Process: Group by recipe_name and calculate the average best_score
+    recipe_scores = dfs[0].groupby('recipe_name')['best_score'].mean().reset_index()
+    
+    # Sort the recipes by best_score in descending order
+    top_10_recipes = recipe_scores.sort_values('best_score', ascending=False).head(10)
+    
+    # Analyze: Plot a pie chart of the top 10 recipes with the best scores
+    plt.figure(figsize=(8, 8))
+    plt.pie(top_10_recipes['best_score'], labels=top_10_recipes['recipe_name'], autopct='%1.1f%%')
+    plt.title('Top 10 Recipes with the Best Scores')
+    plt.savefig('temp_chart.png')
+    plt.close()
+    
+    # Return the path of the plot as the result
+    return {"type": "plot", "value": "temp_chart.png"}
+```
+
+2024-02-14 19:09:03 [INFO] Saving charts to F:\_SEAGATE_HD\PYTHON\analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience\temp_chart.png
+2024-02-14 19:09:03 [INFO] 
+Code running:
+```
+def analyze_data(dfs: list[pd.DataFrame]) ->dict:
+    """
+    Analyze the data, using the provided dataframes (`dfs`).
+    1. Prepare: Preprocessing and cleaning data if necessary
+    2. Process: Manipulating data for analysis (grouping, filtering, aggregating, etc.)
+    3. Analyze: Conducting the actual analysis (if the user asks to plot a chart you must save it as an image in F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png and not show the chart.)
+    If the user requests to create a chart, utilize the Python matplotlib library to generate high-quality graphics that will be saved directly to a file.
+    At the end, return a dictionary of:
+    - type (possible values "string", "number", "dataframe", "plot")
+    - value (can be a string, a dataframe or the path of the plot, NOT a dictionary)
+    Examples: 
+        { "type": "string", "value": f"The highest salary is {highest_salary}." }
+        or
+        { "type": "number", "value": 125 }
+        or
+        { "type": "dataframe", "value": pd.DataFrame({...}) }
+        or
+        { "type": "plot", "value": "F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png" }
+    """
+    recipe_scores = dfs[0].groupby('recipe_name')['best_score'].mean().reset_index()
+    top_10_recipes = recipe_scores.sort_values('best_score', ascending=False).head(10)
+    plt.figure(figsize=(8, 8))
+    plt.pie(top_10_recipes['best_score'], labels=top_10_recipes['recipe_name'], autopct='%1.1f%%')
+    plt.title('Top 10 Recipes with the Best Scores')
+    plt.savefig('F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png')
+    plt.close()
+    return {'type': 'plot', 'value': 'F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png'}
+        ```
+2024-02-14 19:09:03 [INFO] Answer: {'type': 'plot', 'value': 'F:/_SEAGATE_HD/PYTHON/analyzing-customer-reviews-for-an-elevated-food-and-hospitality-experience/temp_chart.png'}
+2024-02-14 19:09:03 [INFO] Executed in: 0.22104930877685547s
+2024-02-14 19:12:09 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2024-02-14 19:12:09 [INFO] Retrying request to /chat/completions in 0.842543 seconds
+2024-02-14 19:12:18 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2024-02-14 19:12:18 [INFO] Retrying request to /chat/completions in 1.693989 seconds
+2024-02-14 19:12:26 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
