@@ -77,24 +77,26 @@ streamlit run app.py
 - [x] OpenCV video in Streamlit connected to smartphone camera
 - [x] Streamlit UI Dashboard -> @MTsotros 
 - [x] Wordcloud for Recipe Task -> @dimyjimy 
-- [ ] Insights for StreamlitUI -> @dimyjimy 
+- [ ] Insights for StreamlitUI -> @dimyjimy, @MTsotros, @paraskevasleivadaros
 - [x] Reinforcement Learning UI -> @MTsotros 
 - [x] PandasAI Tabs, Table -> @MTsotros, @dimyjimy, @paraskevasleivadaros 
-- [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
+- [ ] ~~Reinforcement Learning στα Recipes -> @dimyjimy~~
 - [x] OCR Menu -> @MTsotros
 - [ ] Kahoot Game -> @MTsotros 
 - [x] Beautify dataframe question frame by adding sample questions like chatgpt -> @MTsotros
-- [ ] GenAI: Create Image of recipe would look like -> @alex.veremis
+- [ ] GenAI: Create Image of Recipe -> @alex.veremis
+- [ ] Create menu based on the best trends, categories (eg. soups, salads etc.) or different cuisines (Italian, French, Mexican) ->  @MTsotros, @dimyjimy, @paraskevasleivadaros 
 
 ## Brainstorming
-- Present also an AI generated image based on the recipe ingredients or it's name
-- https://chat.openai.com/g/g-no619flfr-flavor-analyst
-- GenAI to create menus based on food categories eg. soups, salads etc. or based on different cuisines like Greek, Italian, Mexican, French.
 - Fake reviews or mis-clicks
 - Recipe popularity over time
+- Docosaurus last presentation slide
+- https://chat.openai.com/g/g-no619flfr-flavor-analyst
 - Demo: Future Application Proposals based on project eg. efood implementation 
-
-
+- Present also an AI generated image based on the recipe ingredients or it's name
+- Reverse search ingredients on the dataset based on a supplied photo of food (image recognition)
+- Audio cues of recipes using a text-to-speech API for people with vision problems (accessibility)
+- GenAI to create menus based on food categories eg. soups, salads etc. or based on different cuisines like Greek, Italian, Mexican, French.
 
 ## Presentation Structure
 - [ ] **Introduction Slide**: Create an engaging opening slide that introduces the team, outlines the presentation's purpose, and hooks the audience's interest.
