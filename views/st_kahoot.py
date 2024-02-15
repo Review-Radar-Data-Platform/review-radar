@@ -44,37 +44,44 @@ def main():
     chat_prompt = ChatPromptTemplate.from_messages(
         [system_message_prompt, human_message_prompt]
     )
-    chain = LLMChain(
-        llm=ChatOpenAI(openai_api_key=OPENAI_API_KEY, model="gpt-4-turbo-preview"),
-        prompt=chat_prompt,
-    )
-    quiz_data = chain.run(df)
+    
+    # Use st.spinner() to block until chain.run(df) is complete
+    with st.spinner("Generating quiz data..."):
+        
+        chain = LLMChain(
+            llm=ChatOpenAI(openai_api_key=OPENAI_API_KEY, model="gpt-4-turbo-preview"),
+            prompt=chat_prompt,
+        )
+        quiz_data = chain.run(df)
 
+    # Once the spinner context exits, the chain.run(df) operation is completed.
+    st.write("Quiz data generated successfully!")
     st.write(quiz_data)
 
     # Time to construct the Quiz
 
-    # user_answers = []
-    #
-    # for i, question in enumerate(quiz_data):
-    #     st.write(f"**Question {i+1}:** {question[0]}")
-    #     # Shuffle the options while keeping the correct answer at index 0
-    #     options = question[1:]
-    #     random.shuffle(options)
-    #     user_answer = st.radio(f"Select your answer for Question {i+1}:", options=options, key=f"question_{i}")
-    #     user_answers.append(user_answer)
-    #
+    # Shuffle the options outside of the loop
+    for question in quiz_data:
+        random.shuffle(question[1:])
+
+    user_answers = []
+    
+    for i, question in enumerate(quiz_data):
+        st.write(f"**Question {i+1}:** {question[0]}")
+        user_answer = st.radio(f"Select your answer for Question {i+1}:", options=question[1:])
+        user_answers.append(user_answer)
+    
     # if st.button("Unveil my Score"):
     #     score = 0
     #     incorrect_answers = []
-    #
+    
     #     for i, question in enumerate(quiz_data):
     #         correct_answer = question[1]
     #         if user_answers[i] == correct_answer:
     #             score += 1
     #         else:
     #             incorrect_answers.append((question[0], correct_answer))
-    #
+    
     #     if score == len(quiz_data):
     #         st.success(f"Congratulations! You got a perfect score of {score}/{len(quiz_data)}!")
     #         st.balloons()
