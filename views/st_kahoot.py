@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import random
 from langchain.chat_models import ChatOpenAI
 from langchain.prompts.chat import ChatPromptTemplate, SystemMessagePromptTemplate, HumanMessagePromptTemplate
 from langchain.chains import LLMChain
@@ -50,7 +51,7 @@ def main():
     )
     quiz_data = chain.run(df)
 
-    st.write(quiz_data)
+    # st.write(quiz_data)
 
     # Time to construct the Quiz
 
