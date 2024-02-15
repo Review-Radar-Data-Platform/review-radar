@@ -90,3 +90,5 @@ def main():
             # Display suggestions in a Streamlit table
             st.table(improvement_suggestions)
 
+if __name__ == "__main__":
+    main()
