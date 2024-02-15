@@ -11,7 +11,7 @@ def main():
     # Set the OPENAI_API_KEY environment variable
     client = OpenAI(api_key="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")
 
-    st.write("# Image Generation")
+    st.write("# 🖼️ Image Generation")
     st.subheader('💭 Imagine how a dish looks like', divider='rainbow')
 
     df = pd.read_pickle("./data/final_recipes_with_cuisine.pkl")
