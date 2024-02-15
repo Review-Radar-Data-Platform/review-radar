@@ -13,7 +13,7 @@ def main():
     st.write("# 🧠 KAHOOT! Quiz Game")
 
     # Load dataset
-    df = pd.read_csv("./data/final_recipes_with_cuisine.csv").to_dict(orient='records')
+    df = pd.read_pickle("./data/final_recipes_with_cuisine.pkl").to_dict(orient='records')
 
     template = f"""
     You are a helpful assistant programmed to generate questions based on any text provided. For every chunk of text you receive, you're tasked with designing 5 distinct questions. Each of these questions will be accompanied by 3 possible answers: one correct answer and two incorrect ones. 
