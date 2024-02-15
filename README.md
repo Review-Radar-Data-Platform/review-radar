@@ -83,10 +83,18 @@ streamlit run app.py
 - [ ] Reinforcement Learning στα Recipes -> @dimyjimy 
 - [x] OCR Menu -> @MTsotros
 - [ ] Kahoot Game -> @MTsotros 
+- [x] Beautify dataframe question frame by adding sample questions like chatgpt -> @MTsotros
+- [ ] GenAI: Create Image of recipe would look like -> @alex.veremis
 
 ## Brainstorming
 - Present also an AI generated image based on the recipe ingredients or it's name
 - https://chat.openai.com/g/g-no619flfr-flavor-analyst
+- GenAI to create menus based on food categories eg. soups, salads etc. or based on different cuisines like Greek, Italian, Mexican, French.
+- Fake reviews or mis-clicks
+- Recipe popularity over time
+- Demo: Future Application Proposals based on project eg. efood implementation 
+
+
 
 ## Presentation Structure
 - [ ] **Introduction Slide**: Create an engaging opening slide that introduces the team, outlines the presentation's purpose, and hooks the audience's interest.
