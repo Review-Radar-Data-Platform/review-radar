@@ -44,7 +44,7 @@ def extract_food_keywords(text_data):
     return food_keywords_list
 
 def main():
-    st.write("# 🥣 RECIPES Dataset 🥣")
+    st.write("# Word Cloud")
 
     df = load_pkl_data("./data")
 
