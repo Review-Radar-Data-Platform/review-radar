@@ -3,7 +3,6 @@ import streamlit as st
 import pandas as pd
 import re
 from PIL import Image
-from data import load_pkl_data
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
 
@@ -46,7 +45,7 @@ def extract_food_keywords(text_data):
 def main():
     st.write("# Word Cloud")
 
-    df = load_pkl_data("./data")
+    df = pd.read_pickle("./data/recipes.pkl")
 
     # Text data from 'text' column
     text_data = df['text'].tolist()
