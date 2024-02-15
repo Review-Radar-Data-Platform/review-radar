@@ -13,7 +13,7 @@ def main():
     st.write("# 🧠 KAHOOT! Quiz Game")
 
     # Load dataset
-    df = pd.read_csv("./data/final_recipes_with_cuisine.csv").to_dict(orient='records')
+    df = pd.read_pickle("./data/final_recipes_with_cuisine.pkl").to_dict(orient='records')
 
     # Creating a new DataFrame with only 'recipe_number' and 'recipe_code' columns
     #new_dataset = df[['recipe_name','best_score']]
