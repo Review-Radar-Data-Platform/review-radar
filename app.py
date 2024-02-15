@@ -1,6 +1,6 @@
 import streamlit as st 
 from streamlit_option_menu import option_menu
-from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insights, st_kahoot
+from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insights, st_createImage, st_kahoot
 
 st.set_page_config(layout="wide")
 
@@ -35,6 +35,9 @@ if selected=="Give Feedback":
 
 if selected=="Insights":
     st_insights.main()
+
+if selected=="Image Generation":
+    st_createImage.main()
 
 if selected=="Word Cloud":
     st_wordcloud.main()
