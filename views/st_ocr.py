@@ -7,6 +7,9 @@ import cv2
 import re
 from PIL import ImageGrab
 import time
+import pyttsx3
+
+
 
 # Define configuration for Tesseract
 myconfig = r"-l eng --psm 6 --oem 3"
@@ -22,19 +25,19 @@ def filter_data(df, search_string):
 
 def main():
 
+    dict_recipes = {}
     st.title("📱 Smartphone Live Camera")
     st.caption("Point smartphone camera at the restaurant menu and wait for the results to appear.")
 
     # Load dataset
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_pickle("../data/recipes.pkl")
 
     # Initialize the phone camera
-    cap = cv2.VideoCapture("http://192.168.219.75:8080/video")
+    cap = cv2.VideoCapture("http://192.168.2.2:8080/video")
 
     frame_placeholder = st.empty()
-    no_recipes = 0    
 
-    while no_recipes < 6:
+    while True:
 
         # Read a frame from the webcam
         ret, frame = cap.read()
@@ -66,34 +69,46 @@ def main():
 
                     # Filter dataset based on search string
                     filtered_data = filter_data(df, clean_string)
-
+                    
                     # Display filtered data
                     if not filtered_data.empty:
+                        for index, row in filtered_data.iterrows():
+                            recipe_name = row['recipe_name']
+                            break
                         # print("Filtered Data:")
                         # print(filtered_data)
                         
                         # Calculate the average of 'stars' values
                         total_stars = 0
                         num_recipes = 0
-                        for index, row in filtered_data.iterrows():
-                            total_stars += row['stars']
-                            num_recipes += 1
-
-                        if num_recipes > 0:
-                            average_stars = round(total_stars / num_recipes)  # Round to the nearest integer
-                            # Create a table
-                            table_data = [
-                                [f"{clean_string}:", average_stars],
-                                [" ".join(["⭐️" for _ in range(average_stars)])]  # Creating stars using emojis
-                            ]
-                            st.table(table_data)
-                            no_recipes += 1
+                        if(dict_recipes.get(recipe_name) is not None):
+                            continue
                         else:
-                            table_data = [
-                                [f"{clean_string}:", average_stars],
-                                ["No 'stars' values found."]
-                            ]
-                            st.table(table_data)
+                            for index, row in filtered_data.iterrows():
+                                total_stars += row['stars']
+                                num_recipes += 1
+
+                            if num_recipes > 0:
+                                average_stars = round(total_stars / num_recipes)  # Round to the nearest integer
+                                # Create a table
+                                table_data = [
+                                    [f"{recipe_name}:", average_stars],
+                                    [" ".join(["⭐️" for _ in range(average_stars)])]  # Creating stars using emojis
+                                ]
+                                st.table(table_data)
+                            else:
+                                average_stars = 0
+                                table_data = [
+                                    [f"{recipe_name}:", average_stars],
+                                    ["No 'stars' values found."]
+                                ]
+                                st.table(table_data)
+
+                            engine = pyttsx3.init()
+                            engine.say(recipe_name + " with " + str(int(average_stars)) + " stars")
+                            engine.runAndWait()
+                            dict_recipes.update({recipe_name: average_stars})
+                            print(dict_recipes)
                             
     # Release the webcam and close the OpenCV window
     cap.release()
