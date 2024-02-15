@@ -16,7 +16,7 @@ wordcloud
 opencv-python
 langchain==0.1.7
 langchain_community
-langchain-openai
+langchain_openai
 flask-sqlalchemy
 sqlalchemy
 jupyter
