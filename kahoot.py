@@ -20,7 +20,10 @@ def main():
 
     for i, question in enumerate(quiz_data):
         st.write(f"**Question {i+1}:** {question[0]}")
-        user_answer = st.radio("Select your answer:", options=question[1:])
+        # Shuffle the options while keeping the correct answer at index 0
+        options = question[1:]
+        random.shuffle(options)
+        user_answer = st.radio(f"Select your answer for Question {i+1}:", options=options, key=f"question_{i}")
         user_answers.append(user_answer)
 
     if st.button("Unveil my Score"):
