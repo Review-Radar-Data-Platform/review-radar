@@ -13,13 +13,7 @@ def main():
     st.write("# 🧠 KAHOOT! Quiz Game")
 
     # Load dataset
-    df = pd.read_pickle("./data/final_recipes_with_cuisine.pkl").to_dict(orient='records')
-
-    # Creating a new DataFrame with only 'recipe_number' and 'recipe_code' columns
-    #new_dataset = df[['recipe_name','best_score']]
-
-    # Convert DataFrame to a list of dictionaries
-    #list_of_dicts = new_dataset.to_dict(orient='records')
+    df = pd.read_csv("./data/final_recipes_with_cuisine.csv").to_dict(orient='records')
 
     template = f"""
     You are a helpful assistant programmed to generate questions based on any text provided. For every chunk of text you receive, you're tasked with designing 5 distinct questions. Each of these questions will be accompanied by 3 possible answers: one correct answer and two incorrect ones. 
@@ -55,8 +49,36 @@ def main():
         prompt=chat_prompt,
     )
     quiz_data = chain.run(df)
-    st.write(type(quiz_data))
+
     st.write(quiz_data)
+
+    # Time to construct the Quiz
+
+    user_answers = []
+
+    for i, question in enumerate(quiz_data):
+        st.write(f"**Question {i+1}:** {question[0]}")
+        user_answer = st.radio("Select your answer:", options=question[1:])
+        user_answers.append(user_answer)
+
+    if st.button("Unveil my Score"):
+        score = 0
+        incorrect_answers = []
+
+        for i, question in enumerate(quiz_data):
+            correct_answer = question[1]
+            if user_answers[i] == correct_answer:
+                score += 1
+            else:
+                incorrect_answers.append((question[0], correct_answer))
+
+        if score == len(quiz_data):
+            st.success(f"Congratulations! You got a perfect score of {score}/{len(quiz_data)}!")
+            st.balloons()
+        else:
+            st.error(f"You scored {score}/{len(quiz_data)}. Here are the incorrect answers:")
+            for question, correct_answer in incorrect_answers:
+                st.write(f"Question: {question}, Correct Answer: {correct_answer}")
 
 if __name__ == "__main__":
     main()
