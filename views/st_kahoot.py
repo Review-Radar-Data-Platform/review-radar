@@ -8,12 +8,18 @@ from langchain.chains import LLMChain
 def main():
     
     # Set the OPENAI_API_KEY environment variable
-    OPENAI_API_KEY = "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"
+    OPENAI_API_KEY = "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"
 
     st.write("# 🧠 KAHOOT! Quiz Game")
 
     # Load dataset
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_csv("./data/final_recipes_with_cuisine.csv").to_dict(orient='records')
+
+    # Creating a new DataFrame with only 'recipe_number' and 'recipe_code' columns
+    #new_dataset = df[['recipe_name','best_score']]
+
+    # Convert DataFrame to a list of dictionaries
+    #list_of_dicts = new_dataset.to_dict(orient='records')
 
     template = f"""
     You are a helpful assistant programmed to generate questions based on any text provided. For every chunk of text you receive, you're tasked with designing 5 distinct questions. Each of these questions will be accompanied by 3 possible answers: one correct answer and two incorrect ones. 
@@ -39,18 +45,16 @@ def main():
 
     """
 
-    text_data = df['text'].tolist()
-
     system_message_prompt = SystemMessagePromptTemplate.from_template(template)
     human_message_prompt = HumanMessagePromptTemplate.from_template("{text}")
     chat_prompt = ChatPromptTemplate.from_messages(
         [system_message_prompt, human_message_prompt]
     )
     chain = LLMChain(
-        llm=ChatOpenAI(openai_api_key=OPENAI_API_KEY),
+        llm=ChatOpenAI(openai_api_key=OPENAI_API_KEY, model="gpt-4-turbo-preview"),
         prompt=chat_prompt,
     )
-    quiz_data = chain.run(text_data)
+    quiz_data = chain.run(df)
     st.write(type(quiz_data))
     st.write(quiz_data)
 
