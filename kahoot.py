@@ -15,7 +15,7 @@ def main():
         ["What type of cuisine is associated with the 'Chicken And Dumplings' recipe?", "Chinese", "American", "Italian"]
     ]
 
-    print(quiz_data)  
+    # st.write(quiz_data)  
 
     # Shuffle the options outside of the loop
     for question in quiz_data:
