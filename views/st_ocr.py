@@ -29,7 +29,7 @@ def main():
     df = pd.read_pickle("./data/recipes.pkl")
 
     # Initialize the phone camera
-    cap = cv2.VideoCapture("http://192.168.1.4:8080/video")
+    cap = cv2.VideoCapture("http://192.168.219.75:8080/video")
 
     frame_placeholder = st.empty()
     no_recipes = 0    

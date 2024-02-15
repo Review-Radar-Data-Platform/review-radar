@@ -13,8 +13,8 @@ with st.sidebar:
 
     selected = option_menu(
         menu_title="", 
-        options=["Search", "Word Cloud",  "Ask PandasAI", 'Insights', 'Give Feedback', 'OCR Demo', 'Kahoot!'],                 
-        icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'box2-heart', 'phone-flip', 'gem'], 
+        options=["Search", "Word Cloud",  "Ask PandasAI", 'Insights', 'Image Generation', 'Give Feedback', 'OCR Demo', 'Kahoot!'],
+        icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'image', 'box2-heart', 'phone-flip', 'gem'],
         # menu_icon="cast", 
         default_index=0,
         styles={
