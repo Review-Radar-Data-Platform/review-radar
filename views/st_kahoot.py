@@ -1,9 +1,9 @@
 import streamlit as st
 import pandas as pd
-from langchain.chat_models import ChatOpenAI
+import random
 from langchain.prompts.chat import ChatPromptTemplate, SystemMessagePromptTemplate, HumanMessagePromptTemplate
 from langchain.chains import LLMChain
-
+from langchain_openai import ChatOpenAI
 
 def main():
     
@@ -14,12 +14,6 @@ def main():
 
     # Load dataset
     df = pd.read_pickle("./data/final_recipes_with_cuisine.pkl").to_dict(orient='records')
-
-    # Creating a new DataFrame with only 'recipe_number' and 'recipe_code' columns
-    #new_dataset = df[['recipe_name','best_score']]
-
-    # Convert DataFrame to a list of dictionaries
-    #list_of_dicts = new_dataset.to_dict(orient='records')
 
     template = f"""
     You are a helpful assistant programmed to generate questions based on any text provided. For every chunk of text you receive, you're tasked with designing 5 distinct questions. Each of these questions will be accompanied by 3 possible answers: one correct answer and two incorrect ones. 
@@ -50,13 +44,51 @@ def main():
     chat_prompt = ChatPromptTemplate.from_messages(
         [system_message_prompt, human_message_prompt]
     )
-    chain = LLMChain(
-        llm=ChatOpenAI(openai_api_key=OPENAI_API_KEY, model="gpt-4-turbo-preview"),
-        prompt=chat_prompt,
-    )
-    quiz_data = chain.run(df)
-    st.write(type(quiz_data))
+    
+    # Use st.spinner() to block until chain.run(df) is complete
+    with st.spinner("Generating quiz data..."):
+        
+        chain = LLMChain(
+            llm=ChatOpenAI(openai_api_key=OPENAI_API_KEY, model="gpt-4-turbo-preview"),
+            prompt=chat_prompt,
+        )
+        quiz_data = chain.run(df)
+
+    # Once the spinner context exits, the chain.run(df) operation is completed.
+    st.write("Quiz data generated successfully!")
     st.write(quiz_data)
+
+    # Time to construct the Quiz
+
+    # Shuffle the options outside of the loop
+    for question in quiz_data:
+        random.shuffle(question[1:])
+
+    user_answers = []
+    
+    for i, question in enumerate(quiz_data):
+        st.write(f"**Question {i+1}:** {question[0]}")
+        user_answer = st.radio(f"Select your answer for Question {i+1}:", options=question[1:])
+        user_answers.append(user_answer)
+    
+    # if st.button("Unveil my Score"):
+    #     score = 0
+    #     incorrect_answers = []
+    
+    #     for i, question in enumerate(quiz_data):
+    #         correct_answer = question[1]
+    #         if user_answers[i] == correct_answer:
+    #             score += 1
+    #         else:
+    #             incorrect_answers.append((question[0], correct_answer))
+    
+    #     if score == len(quiz_data):
+    #         st.success(f"Congratulations! You got a perfect score of {score}/{len(quiz_data)}!")
+    #         st.balloons()
+    #     else:
+    #         st.error(f"You scored {score}/{len(quiz_data)}. Here are the incorrect answers:")
+    #         for question, correct_answer in incorrect_answers:
+    #             st.write(f"Question: {question}, Correct Answer: {correct_answer}")
 
 if __name__ == "__main__":
     main()

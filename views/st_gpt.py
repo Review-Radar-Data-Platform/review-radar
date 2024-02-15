@@ -1,13 +1,12 @@
 import os
 
 import streamlit as st
+import pandas as pd
 from pandasai import SmartDataframe
 from pandasai.callbacks import BaseCallback
 from pandasai.llm import OpenAI
 from pandasai.responses.response_parser import ResponseParser
 
-from data import load_pkl_data
-#from data import load_csv_file
 
 class StreamlitCallback(BaseCallback):
     def __init__(self, container) -> None:
@@ -42,8 +41,7 @@ def main():
 
     st.write("# Ask PandasAI")
 
-    df = load_pkl_data("./data")
-    #df = load_csv_data("./data3") #slower
+    df = pd.read_pickle("./data/recipes.pkl")
 
     # Display the DataFrame with pagination
     with st.expander("🔎 Dataframe Preview"):
