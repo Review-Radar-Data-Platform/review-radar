@@ -15,16 +15,13 @@ def main():
         ["What type of cuisine is associated with the 'Chicken And Dumplings' recipe?", "Chinese", "American", "Italian"]
     ]
 
-    # st.write(quiz_data)  
-
-    # Shuffle the options outside of the loop
-    for question in quiz_data:
-        random.shuffle(question[1:])
-
+    # st.write(quiz_data)      
     user_answers = []
-    
+    correct_answers = []
+
     for i, question in enumerate(quiz_data):
         st.write(f"**Question {i+1}:** {question[0]}")
+        correct_answers.append(question[1])
         user_answer = st.radio(f"Select your answer for Question {i+1}:", options=question[1:])
         user_answers.append(user_answer)
     
@@ -33,7 +30,7 @@ def main():
         incorrect_answers = []
     
         for i, question in enumerate(quiz_data):
-            correct_answer = question[1]
+            correct_answer = correct_answers[i]
             if user_answers[i] == correct_answer:
                 score += 1
             else:
