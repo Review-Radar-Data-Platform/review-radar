@@ -1,11 +1,3 @@
-# Example questions:
-# How popular does the recipe "Creamy White Chili" appear to be?
-# what is the average sentiment for the "Creamy White Chili" recipe?
-# What Recipe Modifications do users suggest for "Creamy White Chili"?
-# Place in a table the recipes with the best reviews
-# Plot a bar chart with the ten best recipes based on reviews 
-# Plot a pie chart with the 10 recipes with the best score
-
 import os
 
 import streamlit as st
