@@ -2,7 +2,11 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insights, st_createImage, st_kahoot
 
-st.set_page_config(layout="wide")
+st.set_page_config(
+    page_title="ReviewRadar",
+    page_icon="📡",
+    layout="wide"
+)
 
 logo_url = './images/logo.png'
 st.sidebar.image(logo_url, width=290)
