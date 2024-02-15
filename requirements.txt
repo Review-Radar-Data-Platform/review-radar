@@ -20,3 +20,4 @@ langchain_openai
 flask-sqlalchemy
 sqlalchemy
 jupyter
+pyttsx3
