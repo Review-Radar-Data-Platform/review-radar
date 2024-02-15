@@ -4,7 +4,7 @@ import random
 from langchain.chat_models import ChatOpenAI
 from langchain.prompts.chat import ChatPromptTemplate, SystemMessagePromptTemplate, HumanMessagePromptTemplate
 from langchain.chains import LLMChain
-
+from langchain_openai import ChatOpenAI
 
 def main():
     
