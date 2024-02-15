@@ -4,7 +4,8 @@ import nltk
 from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.sentiment import SentimentIntensityAnalyzer
-
+import matplotlib.pyplot as plt
+from datetime import datetime
 
 def main():
     st.write("# 🥣 RECIPES Insights 🥣")
@@ -34,7 +35,7 @@ def main():
     # Calculate overall recipe score
     df['overall_score'] = (df['best_score'] * weight_best_score) + (df['stars'] * weight_stars) + (df['sentiment'] * weight_sentiment)
     
-    tab1, tab2 = st.tabs(["Highly Regarded Recipes", "Areas for improvement"])
+    tab1, tab2, tab3 = st.tabs(["Highly Regarded Recipes", "Areas for improvement", "Popularity Over Time"])
 
     with tab1: 
         
@@ -89,6 +90,38 @@ def main():
 
             # Display suggestions in a Streamlit table
             st.table(improvement_suggestions)
+
+    with tab3:
+        st.write("##### 📌 Track the Popularity of Recipes Over Time #####")
+
+        # Check if 'created_at' column exists
+        if 'created_at' not in df.columns:
+            st.error(
+                "The 'created_at' column is not found in the DataFrame. Please make sure it exists before proceeding.")
+            return  # Stop the function if the 'created_at' column does not exist
+
+        # Convert Unix epoch timestamps to datetime objects
+        df['created_at'] = pd.to_datetime(df['created_at'], unit='s')
+
+        # Select a recipe to view its popularity trend
+        recipe_names = df['recipe_name'].unique()
+        selected_recipe = st.selectbox('Select a Recipe', recipe_names)
+
+        # Filter data for the selected recipe
+        recipe_data = df[df['recipe_name'] == selected_recipe]
+
+        # Group data by month and year, then count the number of occurrences
+        recipe_data['month_year'] = recipe_data['created_at'].dt.to_period('M')
+        popularity_trend = recipe_data.groupby('month_year').size().reset_index(name='popularity')
+
+        # Plotting the popularity trend
+        fig, ax = plt.subplots()
+        ax.plot(popularity_trend['month_year'].astype(str), popularity_trend['popularity'], marker='o')
+        ax.set_xlabel('Month-Year')
+        ax.set_ylabel('Popularity Count')
+        ax.set_title(f'Popularity Trend for {selected_recipe}')
+        ax.tick_params(axis='x', rotation=45)
+        st.pyplot(fig)
 
 if __name__ == "__main__":
     main()
