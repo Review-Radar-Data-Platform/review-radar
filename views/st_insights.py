@@ -8,6 +8,9 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 
 def main():
+    nltk.download('vader_lexicon')
+    nltk.download('punkt')
+    nltk.download('stopwords')
     st.write("# 🥣 RECIPES Insights 🥣")
 
     # Load dataset
