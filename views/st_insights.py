@@ -14,10 +14,10 @@ def main():
     st.write("# 🥣 RECIPES Insights 🥣")
 
     # Load dataset
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_pickle("./data/final_dataset.pkl")
 
-    # Text data from 'text' column
-    text_data = df['text'].tolist()
+    # Group by meal type and cuisine
+    df_group = df.groupby(['recipe_name', "meal_type", "cuisine_type"])['sentiment'].mean().reset_index()
 
     # Initialize NLTK sentiment analyzer
     sia = SentimentIntensityAnalyzer()
@@ -38,7 +38,8 @@ def main():
     # Calculate overall recipe score
     df['overall_score'] = (df['best_score'] * weight_best_score) + (df['stars'] * weight_stars) + (df['sentiment'] * weight_sentiment)
     
-    tab1, tab2, tab3 = st.tabs(["Highly Regarded Recipes", "Areas for improvement", "Popularity Over Time"])
+    tab1, tab4, tab5, tab6, tab7, tab8, tab2, tab3 = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
+                                "Top 10 recipes", "Top Food categories", "Malicious Reviewers", "Areas for improvement", "Popularity Over Time"])
 
     with tab1: 
         
@@ -53,16 +54,102 @@ def main():
         # Display highly regarded recipes in a Streamlit table
         st.table(highly_regarded_recipes)
 
-    with tab2:     
+    with tab3:
+
+        st.write("##### 📌 Track the Popularity of a Recipe Over Time, based on best_score values #####")
+        # Filter rows for the "Best Ever Banana Bread" recipe
+        banana_bread_df = df[df['recipe_name'] == 'Best Ever Banana Bread'][['created_at', 'best_score']]
+
+        # Convert created_at to datetime if it's not already
+        banana_bread_df['created_at'] = pd.to_datetime(banana_bread_df['created_at'], unit='s')
+
+        # Set created_at as the index
+        banana_bread_df.set_index('created_at', inplace=True)
+
+        # Plotting
+        plt.figure(figsize=(10, 6))
+        banana_bread_df.plot(color='skyblue')
+        plt.xlabel('Time')
+        plt.ylabel('Best Score')
+        plt.title('Best Ever Banana Bread Recipe Ratings Over Time')
+        plt.xticks(rotation=45)  # Rotate x-axis labels for better readability
+        plt.tight_layout()  # Adjust layout to prevent clipping of labels
+        plt.show()
+
+    with tab4:
+        st.write("##### 📌 Top 10 recipes based on meal type. #####")
+        unique_values_cuisine_type = df["meal_type"].unique()
+        selected_meal_type = st.selectbox("##### ❓ Meal type:", options=unique_values_cuisine_type)
+        st.table(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).
+                 head(10).reset_index(drop=True))
+        df_group.index = df_group.index + 1
+
+    with tab5:
+        st.write("##### 📌 Top 10 recipes based on cuisine type. #####")
+        unique_values_cuisine_type = df["cuisine_type"].unique()
+        selected_cuisine_type = st.selectbox("##### ❓ Cuisine type:", options=unique_values_cuisine_type)
+        st.table(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment',
+                                                                                   ascending=False).head(10).reset_index(
+            drop=True))
+        df_group.index = df_group.index + 1
+
+    with tab6:
+        st.write("##### 📌 Top 10 recipes #####")
+        st.table(df_group.sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+        df_group.index = df_group.index + 1
+
+    with tab7:
+        st.write("##### 📌 Top Food categories #####")
+        food_category = st.selectbox("##### ❓ Category :", options=["Meal type", "Cuisine type"])
+        if food_category == "Meal type":
+            cat = "meal_type"
+        else:
+            cat = "cuisine_type"
+        category_scores = df.groupby(cat)['sentiment'].mean().reset_index()
+        st.table(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True))
+        category_scores.index = category_scores.index + 1
+
+    with tab8:
+        st.write("# 🕵️ Malicious Reviewers")
+        st.subheader('##### 📌 Reviewers that have placed favorable or non favorable reviews (based on sentiment analysis), however the thumbs Up / Thumbs Down Rating has a high discrepancy #####', divider='rainbow')
+
+        percentage = 1.25
+        df_non_useful = df[df['thumbs_down'] > df["thumbs_up"] * percentage]
+        print(df_non_useful)
+        print(df_non_useful[df_non_useful["Unnamed: 0"] == 23])
+
+        # Define the limit for the difference
+        threshold = 3
+        df = df[df['stars'] != 0]
+        # Create a boolean mask to filter rows where the difference exceeds the limit
+        discrepancy_rows = abs(df['stars'] - df['sentiment']) > threshold
+
+        # Retrieve the rows where the difference exceeds the limit
+        df_inconsistency = df[discrepancy_rows]
+        print(df_inconsistency)
+        combined_df = pd.concat([df_non_useful, df_inconsistency], ignore_index=True)
+        combined_df.drop_duplicates(inplace=True)
+        print(combined_df)
+
+        df_malicious_users = df.groupby(['user_id', 'user_name'])['user_id'].count().sort_values(
+            ascending=False).reset_index(name='Number of malicious ratings')
+        print(df_malicious_users)
+        print(df_malicious_users.columns)
+        st.table(df_malicious_users)
+
+    with tab2:
         st.markdown('''
             ##### 📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  #####
             ##### These could include words like 'improve', 'better', 'missing', 'lacking', etc. NLTK's SentimentIntensityAnalyzer is used to perform sentiment analysis on the text.  #####
             ##### Based on negative sentiment or presence of improvement keywords, suggestions for improvement are generated.  #####      
-        ''')            
+        ''')
 
         with st.spinner("Generating response..."):
             # Analyze points of improvement for recipes with lower scores
             lower_score_recipes = df[df['overall_score'] < df['overall_score'].quantile(0.5)]
+
+            # Text data from 'text' column
+            text_data = df['text'].tolist()
 
             # Function to generate suggestions for improvement
             def generate_suggestions(text_data):
@@ -73,14 +160,15 @@ def main():
                     # Perform sentiment analysis
                     sentiment_score = sia.polarity_scores(text)['compound']
                     # Identify keywords suggesting improvement
-                    improvement_keywords = [token for token in tokens if token in ['improve', 'better', 'missing', 'lacking']]
+                    improvement_keywords = [token for token in tokens if
+                                            token in ['improve', 'better', 'missing', 'lacking']]
                     # Generate suggestions based on sentiment and keywords
                     if sentiment_score < 0 or improvement_keywords:
                         suggestions.append({'text': text, 'suggestions': ' '.join(improvement_keywords)})
                 return pd.DataFrame(suggestions)
-            
+
             # Generate suggestions for improvement
-            improvement_suggestions = generate_suggestions(lower_score_recipes['text'])           
+            improvement_suggestions = generate_suggestions(lower_score_recipes['text'])
 
             # Add 'recipe_name' column to improvement_suggestions DataFrame
             improvement_suggestions.insert(0, 'recipe_name', lower_score_recipes['recipe_name'].reset_index(drop=True))
@@ -94,37 +182,6 @@ def main():
             # Display suggestions in a Streamlit table
             st.table(improvement_suggestions)
 
-    with tab3:
-        st.write("##### 📌 Track the Popularity of Recipes Over Time #####")
-
-        # Check if 'created_at' column exists
-        if 'created_at' not in df.columns:
-            st.error(
-                "The 'created_at' column is not found in the DataFrame. Please make sure it exists before proceeding.")
-            return  # Stop the function if the 'created_at' column does not exist
-
-        # Convert Unix epoch timestamps to datetime objects
-        df['created_at'] = pd.to_datetime(df['created_at'], unit='s')
-
-        # Select a recipe to view its popularity trend
-        recipe_names = df['recipe_name'].unique()
-        selected_recipe = st.selectbox('Select a Recipe', recipe_names)
-
-        # Filter data for the selected recipe
-        recipe_data = df[df['recipe_name'] == selected_recipe]
-
-        # Group data by month and year, then count the number of occurrences
-        recipe_data['month_year'] = recipe_data['created_at'].dt.to_period('M')
-        popularity_trend = recipe_data.groupby('month_year').size().reset_index(name='popularity')
-
-        # Plotting the popularity trend
-        fig, ax = plt.subplots()
-        ax.plot(popularity_trend['month_year'].astype(str), popularity_trend['popularity'], marker='o')
-        ax.set_xlabel('Month-Year')
-        ax.set_ylabel('Popularity Count')
-        ax.set_title(f'Popularity Trend for {selected_recipe}')
-        ax.tick_params(axis='x', rotation=45)
-        st.pyplot(fig)
 
 if __name__ == "__main__":
     main()
