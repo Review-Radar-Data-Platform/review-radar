@@ -33,7 +33,7 @@ with st.sidebar:
 if selected=="Search":
     st_search.main()
 
-if selected=="Ask PandasAI":
+if selected=="Chat with me":
     st_gpt.main()
 
 if selected=="Give Feedback":
