@@ -27,7 +27,6 @@ def main():
     # Convert created_at to datetime if it's not already
     df['created_at'] = pd.to_datetime(df['created_at'], unit='s')
     df['created_at'] = df['created_at'].dt.month
-    print(df['created_at'])
 
     # Get the current datetime
     current_month_number = datetime.now().month
@@ -48,22 +47,19 @@ def main():
         if allergies:
             filtered_df = filtered_df[~filtered_df['common_ingredients'].isin(allergies_words)]
 
-    # Grouping is applied now because the same recipe may contain different ingredients
-    # Only filtered rows must be included
-    print("Before")
-    print(filtered_df)
-    df_grouped = filtered_df.groupby(['recipe_name', 'meal_type'])['sentiment'].mean().reset_index()
-    print("GROUPED")
-    print(df_grouped)
+        # Grouping is applied now because the same recipe may contain different ingredients
+        # Only filtered rows must be included
 
-    # Use groupby on 'meal_type' and find the index of the max rating within each group
-    idx = df_grouped.groupby('meal_type')['sentiment'].idxmax()
-    # Use the indices to filter the original DataFrame
-    best_recipes = df_grouped.loc[idx]
-    print(best_recipes)
+        df_grouped = filtered_df.groupby(['recipe_name', 'meal_type'])['sentiment'].mean().reset_index()
 
+        # Use groupby on 'meal_type' and find the index of the max rating within each group
+        idx = df_grouped.groupby('meal_type')['sentiment'].idxmax()
+        # Use the indices to filter the original DataFrame
+        best_recipes = df_grouped.loc[idx]
 
-
+        st.write("##### 📋 Suggested Menu based on your preferences: #####")
+        st.table(best_recipes)
+        print(best_recipes)
 
 if __name__ == "__main__":
     main()
