@@ -38,10 +38,10 @@ def main():
     # Calculate overall recipe score
     df['overall_score'] = (df['best_score'] * weight_best_score) + (df['stars'] * weight_stars) + (df['sentiment'] * weight_sentiment)
     
-    tab1, tab4, tab5, tab6, tab7, tab8, tab2, tab3 = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
-                                "Top 10 recipes", "Top Food categories", "Malicious Reviewers", "Areas for improvement", "Popularity Over Time"])
+    t_highlyregarded, t_bestmealtype, tab5, t_topten, t_foodcategories, t_malicious, t_popularity, tab2 = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
+                                "Top 10 recipes", "Top Food categories", "Malicious Reviewers", "Popularity Over Time", "Areas for improvement" ])
 
-    with tab1: 
+    with t_highlyregarded:
         
         st.write("##### 📌 Determine the recipes with the highest overall scores. The overall score is calculated by combining the scores from 'best_score', 'stars', and 'sentiment' columns. #####")
         
@@ -54,62 +54,75 @@ def main():
         # Display highly regarded recipes in a Streamlit table
         st.table(highly_regarded_recipes)
 
-    with tab3:
+    with t_popularity:
 
         st.write("##### 📌 Track the Popularity of a Recipe Over Time, based on best_score values #####")
-        # Filter rows for the "Best Ever Banana Bread" recipe
-        banana_bread_df = df[df['recipe_name'] == 'Best Ever Banana Bread'][['created_at', 'best_score']]
 
-        # Convert created_at to datetime if it's not already
-        banana_bread_df['created_at'] = pd.to_datetime(banana_bread_df['created_at'], unit='s')
+        # Extract unique recipe names
+        unique_recipe_names = df['recipe_name'].unique()
 
-        # Set created_at as the index
-        banana_bread_df.set_index('created_at', inplace=True)
+        # Sidebar to select sample questions
+        selected_dish = st.selectbox("##### ❓ Select a recipe to analyze:", options=[''] + list(unique_recipe_names))
 
-        # Plotting
-        plt.figure(figsize=(10, 6))
-        banana_bread_df.plot(color='skyblue')
-        plt.xlabel('Time')
-        plt.ylabel('Best Score')
-        plt.title('Best Ever Banana Bread Recipe Ratings Over Time')
-        plt.xticks(rotation=45)  # Rotate x-axis labels for better readability
-        plt.tight_layout()  # Adjust layout to prevent clipping of labels
-        plt.show()
+        with st.spinner("Generating response..."):
+            # Filter rows
+            recipe_df = df[df['recipe_name'] == selected_dish][['created_at', 'best_score']]
 
-    with tab4:
-        st.write("##### 📌 Top 10 recipes based on meal type. #####")
+            # Convert created_at to datetime if it's not already
+            recipe_df['created_at'] = pd.to_datetime(recipe_df['created_at'], unit='s')
+
+            # Set created_at as the index
+            recipe_df.set_index('created_at', inplace=True)
+
+            # Plotting
+            st.set_option('deprecation.showPyplotGlobalUse', False)
+            plt.figure(figsize=(10, 6))
+            recipe_df.plot(color='skyblue')
+            plt.xlabel('Time')
+            plt.ylabel('Best Score')
+            plt.title(f'{selected_dish} Recipe Ratings Over Time')  # Dynamic title based on selected recipe
+            plt.xticks(rotation=45)  # Rotate x-axis labels for better readability
+            plt.tight_layout()  # Adjust layout to prevent clipping of labels
+            st.pyplot()  # Display the plot in Streamlit
+
+    with t_bestmealtype:
+
         unique_values_cuisine_type = df["meal_type"].unique()
-        selected_meal_type = st.selectbox("##### ❓ Meal type:", options=unique_values_cuisine_type)
-        st.table(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).
-                 head(10).reset_index(drop=True))
-        df_group.index = df_group.index + 1
+        selected_meal_type = st.selectbox("##### ❓ Select Meal type to analyze:", options=[''] + list(unique_values_cuisine_type))
+
+        with st.spinner("Generating response..."):
+            st.table(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+            df_group.index = df_group.index + 1
 
     with tab5:
-        st.write("##### 📌 Top 10 recipes based on cuisine type. #####")
+
         unique_values_cuisine_type = df["cuisine_type"].unique()
-        selected_cuisine_type = st.selectbox("##### ❓ Cuisine type:", options=unique_values_cuisine_type)
-        st.table(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment',
-                                                                                   ascending=False).head(10).reset_index(
-            drop=True))
+
+        selected_cuisine_type = st.selectbox("##### ❓ Select Cuisine type to show the best recipes:", options=[''] + list(unique_values_cuisine_type) )
+
+        st.table(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
         df_group.index = df_group.index + 1
 
-    with tab6:
+    with t_topten:
         st.write("##### 📌 Top 10 recipes #####")
         st.table(df_group.sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
         df_group.index = df_group.index + 1
 
-    with tab7:
-        st.write("##### 📌 Top Food categories #####")
-        food_category = st.selectbox("##### ❓ Category :", options=["Meal type", "Cuisine type"])
-        if food_category == "Meal type":
-            cat = "meal_type"
-        else:
-            cat = "cuisine_type"
-        category_scores = df.groupby(cat)['sentiment'].mean().reset_index()
-        st.table(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True))
-        category_scores.index = category_scores.index + 1
+    with t_foodcategories:
+        st.write("##### 📌 Top Recipe categories #####")
+        food_category = st.selectbox("##### ❓ Select Recipe Category to analyze:", options=["Meal type", "Cuisine type"])
 
-    with tab8:
+        if st.button("Analyze"):
+            with st.spinner("Generating response..."):
+                if food_category == "Meal type":
+                    cat = "meal_type"
+                else:
+                    cat = "cuisine_type"
+                category_scores = df.groupby(cat)['sentiment'].mean().reset_index()
+                st.table(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True))
+                category_scores.index = category_scores.index + 1
+
+    with t_malicious:
         st.write("# 🕵️ Malicious Reviewers")
         st.subheader('##### 📌 Reviewers that have placed favorable or non favorable reviews (based on sentiment analysis), however the thumbs Up / Thumbs Down Rating has a high discrepancy #####', divider='rainbow')
 
