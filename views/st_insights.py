@@ -38,8 +38,8 @@ def main():
     # Calculate overall recipe score
     df['overall_score'] = (df['best_score'] * weight_best_score) + (df['stars'] * weight_stars) + (df['sentiment'] * weight_sentiment)
     
-    t_highlyregarded, t_bestmealtype, t_cuisinetype, t_topten, t_foodcategories, t_malicious, t_popularity, t_improvements = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
-                                "Top 10 recipes", "Top Food categories", "Malicious Reviewers", "Popularity Over Time", "Areas for improvement" ])
+    t_highlyregarded, t_bestmealtype, t_cuisinetype, t_toprecipes, t_foodcategories, t_malicious, t_popularity, t_improvements = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
+                                "Top Recipes", "Top Recipe categories", "Malicious Reviewers", "Popularity Over Time", "Areas for improvement" ])
 
     with t_highlyregarded:
         
@@ -60,7 +60,7 @@ def main():
         selected_meal_type = st.selectbox("##### ❓ Select Meal type to analyze:", options=[''] + list(unique_values_cuisine_type))
 
         with st.spinner("Generating response..."):
-            st.table(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+            st.dataframe(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).reset_index(drop=True), use_container_width=True)
             df_group.index = df_group.index + 1
 
     with t_cuisinetype:
@@ -72,12 +72,12 @@ def main():
         if not selected_cuisine_type:
             st.warning("Please select a Cuisine type from dropdown.")
         else:
-            st.table(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+            st.dataframe(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment', ascending=False).reset_index(drop=True), use_container_width=True)
             df_group.index = df_group.index + 1
 
-    with t_topten:
+    with t_toprecipes:
         st.write("##### 📌 Top 10 recipes #####")
-        st.table(df_group.sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+        st.dataframe(df_group.sort_values(by='sentiment', ascending=False).reset_index(drop=True), use_container_width=True)
         df_group.index = df_group.index + 1
 
     with t_foodcategories:
@@ -93,12 +93,12 @@ def main():
                 else:
                     cat = "cuisine_type"
                 category_scores = df.groupby(cat)['sentiment'].mean().reset_index()
-                st.table(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True))
+                st.dataframe(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True), use_container_width=True)
                 category_scores.index = category_scores.index + 1
 
     with t_malicious:
         st.write("### 🕵️ Malicious Reviewers")
-        st.subheader('##### 📌 Reviewers that have placed favorable or non favorable reviews (based on sentiment analysis), however the thumbs Up / Thumbs Down Rating has a high discrepancy #####', divider='rainbow')
+        st.write('##### 📌 Reviewers that have placed favorable or non favorable reviews (based on sentiment analysis), however the thumbs Up / Thumbs Down Rating has a high discrepancy #####', divider='rainbow')
 
         percentage = 1.25
         df_non_useful = df[df['thumbs_down'] > df["thumbs_up"] * percentage]
@@ -122,7 +122,7 @@ def main():
             ascending=False).reset_index(name='Number of malicious ratings')
         print(df_malicious_users)
         print(df_malicious_users.columns)
-        st.table(df_malicious_users)
+        st.dataframe(df_malicious_users, use_container_width=True)
 
     with t_popularity:
 
