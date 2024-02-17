@@ -53,22 +53,38 @@ def main():
             prompt=chat_prompt,
         )
         quiz_data = chain.run(df)
-
+    print(quiz_data)
     # Once the spinner context exits, the chain.run(df) operation is completed.
     st.write("Quiz data generated successfully!")
     st.write(quiz_data)
 
-    # Time to construct the Quiz
+    for i in range (100):
+        print(quiz_data[i])
 
+    new_quiz_data = []
+    # Time to construct the Quiz
+    for i in range(5):    
+
+     
+        quiz_data_refactored = quiz_data.split("[\"")[i+1]
+        quiz_data_refactored = quiz_data_refactored.split("\"]")[0]
+        new_quiz_data.append(quiz_data_refactored)
+
+    print(new_quiz_data[0:5])
     # Shuffle the options outside of the loop
-    for question in quiz_data:
-        random.shuffle(question[1:])
 
     user_answers = []
-    
-    for i, question in enumerate(quiz_data):
-        st.write(f"**Question {i+1}:** {question[0]}")
-        user_answer = st.radio(f"Select your answer for Question {i+1}:", options=question[1:])
+
+    for i in range(5):
+        question = new_quiz_data[i]
+        st.write(f"**Question {i+1}:** {question}")
+        answers = []
+        for i in range(3):
+            answers.append(question.split(",")[1])
+            answers.append(question.split(",")[2])
+            answers.append(question.split(",")[3])
+            print(answers)
+        user_answer = st.radio(f"Select your answer for Question {i+1}:", options=answers[0:3])
         user_answers.append(user_answer)
     
     # if st.button("Unveil my Score"):
