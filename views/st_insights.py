@@ -38,7 +38,7 @@ def main():
     # Calculate overall recipe score
     df['overall_score'] = (df['best_score'] * weight_best_score) + (df['stars'] * weight_stars) + (df['sentiment'] * weight_sentiment)
     
-    t_highlyregarded, t_bestmealtype, tab5, t_topten, t_foodcategories, t_malicious, t_popularity, tab2 = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
+    t_highlyregarded, t_bestmealtype, t_cuisinetype, t_topten, t_foodcategories, t_malicious, t_popularity, t_improvements = st.tabs(["Highly Regarded Recipes", "Top 10 recipes by meal type", "Top 10 recipes by cuisine type",
                                 "Top 10 recipes", "Top Food categories", "Malicious Reviewers", "Popularity Over Time", "Areas for improvement" ])
 
     with t_highlyregarded:
@@ -53,6 +53,76 @@ def main():
 
         # Display highly regarded recipes in a Streamlit table
         st.table(highly_regarded_recipes)
+
+    with t_bestmealtype:
+
+        unique_values_cuisine_type = df["meal_type"].unique()
+        selected_meal_type = st.selectbox("##### ❓ Select Meal type to analyze:", options=[''] + list(unique_values_cuisine_type))
+
+        with st.spinner("Generating response..."):
+            st.table(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+            df_group.index = df_group.index + 1
+
+    with t_cuisinetype:
+
+        unique_values_cuisine_type = df["cuisine_type"].unique()
+
+        selected_cuisine_type = st.selectbox("##### ❓ Select Cuisine type to show the best recipes:", options=[''] + list(unique_values_cuisine_type) )
+        
+        if not selected_cuisine_type:
+            st.warning("Please select a Cuisine type from dropdown.")
+        else:
+            st.table(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+            df_group.index = df_group.index + 1
+
+    with t_topten:
+        st.write("##### 📌 Top 10 recipes #####")
+        st.table(df_group.sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
+        df_group.index = df_group.index + 1
+
+    with t_foodcategories:
+
+        food_category = st.selectbox("##### ❓ Select Recipe Category to analyze:", options=["", "Meal type", "Cuisine type"])
+
+        if not food_category:
+            st.warning("Please select a recipe Category to analyze.")
+        else:
+            with st.spinner("Generating response..."):
+                if food_category == "Meal type":
+                    cat = "meal_type"
+                else:
+                    cat = "cuisine_type"
+                category_scores = df.groupby(cat)['sentiment'].mean().reset_index()
+                st.table(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True))
+                category_scores.index = category_scores.index + 1
+
+    with t_malicious:
+        st.write("### 🕵️ Malicious Reviewers")
+        st.subheader('##### 📌 Reviewers that have placed favorable or non favorable reviews (based on sentiment analysis), however the thumbs Up / Thumbs Down Rating has a high discrepancy #####', divider='rainbow')
+
+        percentage = 1.25
+        df_non_useful = df[df['thumbs_down'] > df["thumbs_up"] * percentage]
+        print(df_non_useful)
+        print(df_non_useful[df_non_useful["Unnamed: 0"] == 23])
+
+        # Define the limit for the difference
+        threshold = 3
+        df = df[df['stars'] != 0]
+        # Create a boolean mask to filter rows where the difference exceeds the limit
+        discrepancy_rows = abs(df['stars'] - df['sentiment']) > threshold
+
+        # Retrieve the rows where the difference exceeds the limit
+        df_inconsistency = df[discrepancy_rows]
+        print(df_inconsistency)
+        combined_df = pd.concat([df_non_useful, df_inconsistency], ignore_index=True)
+        combined_df.drop_duplicates(inplace=True)
+        print(combined_df)
+
+        df_malicious_users = df.groupby(['user_id', 'user_name'])['user_id'].count().sort_values(
+            ascending=False).reset_index(name='Number of malicious ratings')
+        print(df_malicious_users)
+        print(df_malicious_users.columns)
+        st.table(df_malicious_users)
 
     with t_popularity:
 
@@ -85,72 +155,7 @@ def main():
             plt.tight_layout()  # Adjust layout to prevent clipping of labels
             st.pyplot()  # Display the plot in Streamlit
 
-    with t_bestmealtype:
-
-        unique_values_cuisine_type = df["meal_type"].unique()
-        selected_meal_type = st.selectbox("##### ❓ Select Meal type to analyze:", options=[''] + list(unique_values_cuisine_type))
-
-        with st.spinner("Generating response..."):
-            st.table(df_group[df_group["meal_type"] == selected_meal_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
-            df_group.index = df_group.index + 1
-
-    with tab5:
-
-        unique_values_cuisine_type = df["cuisine_type"].unique()
-
-        selected_cuisine_type = st.selectbox("##### ❓ Select Cuisine type to show the best recipes:", options=[''] + list(unique_values_cuisine_type) )
-
-        st.table(df_group[df_group["cuisine_type"] == selected_cuisine_type].sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
-        df_group.index = df_group.index + 1
-
-    with t_topten:
-        st.write("##### 📌 Top 10 recipes #####")
-        st.table(df_group.sort_values(by='sentiment', ascending=False).head(10).reset_index(drop=True))
-        df_group.index = df_group.index + 1
-
-    with t_foodcategories:
-        st.write("##### 📌 Top Recipe categories #####")
-        food_category = st.selectbox("##### ❓ Select Recipe Category to analyze:", options=["Meal type", "Cuisine type"])
-
-        if st.button("Analyze"):
-            with st.spinner("Generating response..."):
-                if food_category == "Meal type":
-                    cat = "meal_type"
-                else:
-                    cat = "cuisine_type"
-                category_scores = df.groupby(cat)['sentiment'].mean().reset_index()
-                st.table(category_scores.sort_values(by='sentiment', ascending=False).reset_index(drop=True))
-                category_scores.index = category_scores.index + 1
-
-    with t_malicious:
-        st.write("# 🕵️ Malicious Reviewers")
-        st.subheader('##### 📌 Reviewers that have placed favorable or non favorable reviews (based on sentiment analysis), however the thumbs Up / Thumbs Down Rating has a high discrepancy #####', divider='rainbow')
-
-        percentage = 1.25
-        df_non_useful = df[df['thumbs_down'] > df["thumbs_up"] * percentage]
-        print(df_non_useful)
-        print(df_non_useful[df_non_useful["Unnamed: 0"] == 23])
-
-        # Define the limit for the difference
-        threshold = 3
-        df = df[df['stars'] != 0]
-        # Create a boolean mask to filter rows where the difference exceeds the limit
-        discrepancy_rows = abs(df['stars'] - df['sentiment']) > threshold
-
-        # Retrieve the rows where the difference exceeds the limit
-        df_inconsistency = df[discrepancy_rows]
-        print(df_inconsistency)
-        combined_df = pd.concat([df_non_useful, df_inconsistency], ignore_index=True)
-        combined_df.drop_duplicates(inplace=True)
-        print(combined_df)
-
-        df_malicious_users = df.groupby(['user_id', 'user_name'])['user_id'].count().sort_values(
-            ascending=False).reset_index(name='Number of malicious ratings')
-        print(df_malicious_users)
-        print(df_malicious_users.columns)
-        st.table(df_malicious_users)
-
-    with tab2:
+    with t_improvements:
         st.markdown('''
             ##### 📌 Proposing points of improvement for recipes involves extracting relevant keywords or phrases from the text that suggest areas for improvement.  #####
             ##### These could include words like 'improve', 'better', 'missing', 'lacking', etc. NLTK's SentimentIntensityAnalyzer is used to perform sentiment analysis on the text.  #####
