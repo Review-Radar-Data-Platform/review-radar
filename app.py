@@ -19,8 +19,8 @@ with st.sidebar:
 
     selected = option_menu(
         menu_title="", 
-        options=["Search", "Word Cloud",  "Chat with me", 'Insights', 'Image Generation', 'Give Feedback', 'OCR Demo', 'Kahoot!'],
-        icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'image', 'box2-heart', 'phone-flip', 'gem'],
+        options=["Search", "Word Cloud",  "Chat with me", 'Insights', 'Image Generation', 'Give Feedback', 'Personalized Menu', 'OCR Demo', 'Kahoot!'],
+        icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'image', 'box2-heart', 'menu-up', 'phone-flip', 'gem'],
         # menu_icon="cast", 
         default_index=0,
         styles={
