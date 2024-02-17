@@ -7,7 +7,7 @@ from streamlit_star_rating import st_star_rating
 def main():
     st.write("# 🕵️ Malicious users")
     st.subheader('❌ Find users that gave malicious ratings', divider='rainbow')
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_pickle("./data/recipes_all.pkl")
     print(df.columns)
 
     percentage = 1.25

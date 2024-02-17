@@ -30,7 +30,7 @@ def main():
     st.caption("Point smartphone camera at the restaurant menu and wait for the results to appear.")
 
     # Load dataset
-    df = pd.read_pickle("../data/recipes.pkl")
+    df = pd.read_pickle("../data/recipes_all.pkl")
 
     # Initialize the phone camera
     cap = cv2.VideoCapture("http://192.168.2.2:8080/video")

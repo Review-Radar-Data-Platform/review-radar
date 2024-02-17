@@ -22,7 +22,7 @@ def filter_data(df, search_string):
     return filtered_df[['recipe_name', 'stars']]  # Selecting only 'recipe_name' and 'stars' columns
 
 # Load dataset
-df = pd.read_pickle("./data/recipes.pkl")
+df = pd.read_pickle("data/recipes_all.pkl")
 
 # OCR Detection
 # ocr_data = pytesseract.image_to_data(PIL.Image.open("./images/menu.png"), config=myconfig, output_type=Output.DICT)

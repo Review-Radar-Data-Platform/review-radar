@@ -5,7 +5,7 @@ from nltk.tag import pos_tag
 from nltk.corpus import stopwords
 
 # Load dataset
-df = pd.read_pickle("./data/recipes.pkl")
+df = pd.read_pickle("data/recipes_all.pkl")
 
 # Text data from 'text' column
 text_data = df['text'].tolist()

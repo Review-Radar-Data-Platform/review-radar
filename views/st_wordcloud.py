@@ -45,7 +45,7 @@ def extract_food_keywords(text_data):
 def main():
     st.write("# Word Cloud")
 
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_pickle("./data/recipes_all.pkl")
 
     # Text data from 'text' column
     text_data = df['text'].tolist()

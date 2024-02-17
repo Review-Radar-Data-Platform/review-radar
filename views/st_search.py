@@ -4,7 +4,7 @@ import pandas as pd
 
 def main():
 
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_pickle("./data/recipes_all.pkl")
 
     # Function to filter DataFrame based on tags
     def filter_dataframe_by_tags(tags):

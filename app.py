@@ -2,7 +2,7 @@ import streamlit as st
 from streamlit_option_menu import option_menu
 
 import st_trends
-from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insights, st_createImage, st_kahoot
+from views import st_gpt, st_search, st_wordcloud, st_feedback, st_ocr, st_insights, st_createImage, st_kahoot, st_menu
 
 st.set_page_config(
     page_title="ReviewRadar",
@@ -19,9 +19,10 @@ with st.sidebar:
 
     selected = option_menu(
         menu_title="", 
-        options=["Search", "Word Cloud",  "Chat with me", 'Insights', 'Image Generation', 'Give Feedback', 'Personalized Menu', 'OCR Demo', 'Kahoot!'],
+        options=["Search", "Word Cloud",  "Chat with me", 'Insights', 'Image Generation', 'Give Feedback',
+                 'Personalized Menu', 'OCR Demo', 'Kahoot!', 'Menu generation'],
         icons=['binoculars', 'filter-square', "list-task", 'bar-chart-line', 'image', 'box2-heart', 'menu-up', 'phone-flip', 'gem'],
-        # menu_icon="cast", 
+        # menu_icon="cast",
         default_index=0,
         styles={
             "container": {"padding": "0!important", "background-color": "#fafafa"},
@@ -53,4 +54,7 @@ if selected=="OCR Demo":
 
 if selected=="Kahoot!":
     st_kahoot.main()
+
+if selected=="Menu generation":
+    st_menu.main()
 

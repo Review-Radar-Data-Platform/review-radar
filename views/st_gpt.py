@@ -41,7 +41,7 @@ def main():
 
     st.write("# 🗨️ Chat with Me")
 
-    df = pd.read_pickle("./data/recipes.pkl")
+    df = pd.read_pickle("./data/recipes_all.pkl")
 
     # Display the DataFrame with pagination
     with st.expander("🔎 Dataframe Preview"):
