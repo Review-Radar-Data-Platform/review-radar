@@ -11,7 +11,7 @@ def main():
 
     unique_recipe = df["recipe_name"].unique()
 
-    recipe_name = st.selectbox("##### ❓ Select Cuisine type to show the best recipes:", options=[''] + list(unique_recipe) )
+    recipe_name = st.selectbox("##### ❓ Select recipe for review:", options=[''] + list(unique_recipe) )
 
     query = st.text_area("##### 🗨️ Place your review: #####", value=recipe_name)
 
