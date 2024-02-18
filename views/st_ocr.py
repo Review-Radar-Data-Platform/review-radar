@@ -3,7 +3,7 @@ import pytesseract
 import streamlit as st
 import pandas as pd
 import numpy as np
-import cv2
+import opencv-python
 import re
 from PIL import ImageGrab
 import time
