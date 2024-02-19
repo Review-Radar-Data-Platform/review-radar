@@ -1,4 +1,4 @@
-# **RECIPE Analysis**
+# **ReviewRadar**
 
 **Participation in AI Hackathon Greece**
 
@@ -71,22 +71,6 @@ streamlit run app.py
 - **[Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)**
 - **[Tesseract windows installer](https://github.com/UB-Mannheim/tesseract/wiki)**
 
-## Project Tasks 
-- [x] Gitlab Repo and Trello Dashboards -> @paraskevasleivadaros
-- [x] Search by keyword -> @MTsotros 
-- [x] OpenCV video in Streamlit connected to smartphone camera
-- [x] Streamlit UI Dashboard -> @MTsotros 
-- [x] Wordcloud for Recipe Task -> @dimyjimy 
-- [ ] Insights for StreamlitUI -> @dimyjimy, @MTsotros, @paraskevasleivadaros
-- [x] Reinforcement Learning UI -> @MTsotros 
-- [x] PandasAI Tabs, Table -> @MTsotros, @dimyjimy, @paraskevasleivadaros 
-- [ ] ~~Reinforcement Learning στα Recipes -> @dimyjimy~~
-- [x] OCR Menu -> @MTsotros
-- [ ] Kahoot Game -> @MTsotros 
-- [x] Beautify dataframe question frame by adding sample questions like chatgpt -> @MTsotros
-- [ ] GenAI: Create Image of Recipe -> @alex.veremis
-- [ ] Create menu based on the best trends, categories (eg. soups, salads etc.) or different cuisines (Italian, French, Mexican) ->  @MTsotros, @dimyjimy, @paraskevasleivadaros 
-
 ## Brainstorming
 - Fake reviews or mis-clicks
 - Recipe popularity over time
@@ -98,27 +82,10 @@ streamlit run app.py
 - Audio cues of recipes using a text-to-speech API for people with vision problems (accessibility)
 - GenAI to create menus based on food categories eg. soups, salads etc. or based on different cuisines like Greek, Italian, Mexican, French.
 
-## Presentation Structure
-- [ ] **Introduction Slide**: Create an engaging opening slide that introduces the team, outlines the presentation's purpose, and hooks the audience's interest.
-- [ ] **Problem Statement Slide**: Clearly define the problem your project addresses, using data or anecdotes to illustrate the urgency and relevance of the issue.
-- [ ] **Solution Overview Slide**: Present a concise overview of your solution, highlighting its innovative aspects and how it addresses the problem.
-- [ ] **Technology and Methodology Slide**: Detail the technologies used and the methodology applied in developing your solution, emphasizing any unique approaches or tools.
-- [ ] **QR Code for Demo**: Include a QR code linking to a live demo or video walkthrough of your solution, allowing the audience to explore it in more detail.
-- [ ] **Impact and Benefits Slide**: Show the potential impact of your solution on the food and hospitality industry, including both immediate and long-term benefits.
-
-### Design and Visuals
-- [ ] **Graphs and Data Visualization**: Design clear and compelling graphs and visualizations to represent key data points and findings, ensuring they are easy to understand and support your narrative.
-
-### Rehearsal and Delivery
-- [ ] **Presentation Script**: Write a detailed script for the presentation, ensuring a coherent flow and that all key points are covered within the allotted time.
-- [ ] **Timing Practice**: Rehearse the presentation multiple times to perfect the timing, ensuring it fits within the hackathon's guidelines without rushing or dragging.
-- [ ] **Q&A Preparation**: Anticipate potential questions from the judges and prepare concise, informative answers to strengthen your presentation and showcase your project's depth.
-
-### Feedback and Iteration
-- [ ] **Feedback Collection**: After each rehearsal, gather feedback from team members on both the content and delivery of your presentation.
-- [ ] **Final Rehearsal**: Conduct a final rehearsal incorporating all feedback, focusing on delivering a polished and confident presentation.
-
 ## Files Descriptions
+
+- **Recipes.ipynb**
+Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
 
 - **app.py**
 Starting point: the main dashboard in Streamlit
@@ -131,6 +98,12 @@ Search with keywords component - based on streamlit-tags
 
 - **views/st_gpt.py**
 Ask OpenAI API for insights on Dataset
+
+- **views/st_createImage.py**
+GenAI image generation, let AI imagine how a dish looks like
+
+- **views/st_menu.py**
+Create your own personalised menu
 
 - **views/st_wordcloud.py**
 Generates a wordcloud on the fly based on reviews' most popular words, also displays top words related to food based on Natural Language Toolkit (NLTK) library 
@@ -155,9 +128,6 @@ OCR reads image images/menu.png, matches results with pickle dataset and grades 
 
 - **convert_to_pickle.py**
 Given a .csv file inside /data folder, it converts it to /data/recipes.pkl
-
-- **Recipes.ipynb**
-Cleans dataset RecipeReviews.csv and add a column in the end with the BERT sentiment analysis (grading 1 to 5). Then saves the new dataset as RecipeReviewsNew.csv
 
 ## Tech Stack
 <p align="left"> 
