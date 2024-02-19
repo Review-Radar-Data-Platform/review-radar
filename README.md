@@ -5,6 +5,7 @@
 - **ACEin AUEB, Troias 2, Athens, Ground floor**
 - **16-18 February, 2024**
 - **[Hackathon Website](https://www.hackathongreece.ai/)**    
+- **[Documentation](https://paraskevasleivadaros.gitlab.io/docusaurus/)**
 
 ## How to run the project
 
