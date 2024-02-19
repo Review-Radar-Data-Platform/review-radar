@@ -37,7 +37,7 @@ class StreamlitResponse(ResponseParser):
 def main():
     
     # Set the OPENAI_API_KEY environment variable
-    os.environ["OPENAI_API_KEY"] = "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"
+    os.environ["OPENAI_API_KEY"] = "sk-"
 
     st.write("# 🗨️ Chat with Me")
 
