@@ -71,17 +71,6 @@ streamlit run app.py
 - **[Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)**
 - **[Tesseract windows installer](https://github.com/UB-Mannheim/tesseract/wiki)**
 
-## Brainstorming
-- Fake reviews or mis-clicks
-- Recipe popularity over time
-- Docosaurus last presentation slide
-- https://chat.openai.com/g/g-no619flfr-flavor-analyst
-- Demo: Future Application Proposals based on project eg. efood implementation 
-- Present also an AI generated image based on the recipe ingredients or it's name
-- Reverse search ingredients on the dataset based on a supplied photo of food (image recognition)
-- Audio cues of recipes using a text-to-speech API for people with vision problems (accessibility)
-- GenAI to create menus based on food categories eg. soups, salads etc. or based on different cuisines like Greek, Italian, Mexican, French.
-
 ## Files Descriptions
 
 - **Recipes.ipynb**
