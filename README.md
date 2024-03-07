@@ -67,6 +67,9 @@ streamlit run app.py
 - **[Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)**
 - **[Tesseract windows installer](https://github.com/UB-Mannheim/tesseract/wiki)**
 
+## Future Enhancements: 
+- [Building a RAG-Based Digital Restaurant Menu with LlamaIndex and W&B Weave](https://wandb.ai/byyoung3/ml-news/reports/Building-a-RAG-Based-Digital-Restaurant-Menu-with-LlamaIndex-and-W-B-Weave--Vmlldzo2NjE5Njkw)
+
 ## Files Descriptions
 
 - **Recipes.ipynb**
