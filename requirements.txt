@@ -14,7 +14,7 @@ pandas
 numpy
 wordcloud
 opencv-python
-langchain==0.1.11
+langchain==0.2.10
 langchain_community
 langchain_openai
 flask-sqlalchemy
